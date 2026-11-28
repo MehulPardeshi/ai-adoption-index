@@ -57,11 +57,11 @@ Everest Group,EG,2025,0,,0,100,5
 Erie Indemnity,ERIE,2024,0,,0,100,5
 Erie Indemnity,ERIE,2025,0,,0,100,6
 FactSet,FDS,2024,14,ENT MKT PROD,39,9,11
-FactSet,FDS,2025,45,ADV CX ENT MKT OPS,39,20,30
+FactSet,FDS,2025,45,ADV CX ENT MKT OPS,39,17,30
 Fidelity National Information Services,FIS,2024,6,ENT FRAUD,11,56,18
 Fidelity National Information Services,FIS,2025,6,ENT FRAUD,11,71,34
 Fiserv,FISV,2024,12,ENT FRAUD,0,40,5
-Fiserv,FISV,2025,15,ENT FRAUD OPS,0,39,18
+Fiserv,FISV,2025,15,ENT FRAUD OPS,0,33,18
 Fifth Third Bancorp,FITB,2024,0,,0,100,5
 Fifth Third Bancorp,FITB,2025,3,ENT,44,67,12
 Globe Life,GL,2024,3,ENT,0,0,1
@@ -109,7 +109,7 @@ M&T Bank,MTB,2025,3,ENT,0,89,9
 "Nasdaq, Inc.",NDAQ,2024,30,ENT FRAUD MKT OPS,56,42,19
 "Nasdaq, Inc.",NDAQ,2025,38,ENT FRAUD MKT OPS SURV,50,32,50
 Northern Trust,NTRS,2024,24,ENT FRAUD OPS RISKM,11,56,9
-Northern Trust,NTRS,2025,6,ENT RISKM,33,62,13
+Northern Trust,NTRS,2025,6,ENT RISKM,33,54,13
 Principal Financial Group,PFG,2024,0,,0,100,2
 Principal Financial Group,PFG,2025,0,,33,67,3
 Progressive Corporation,PGR,2024,3,ENT,0,60,5
@@ -135,7 +135,7 @@ Synchrony Financial,SYF,2025,3,ENT,44,70,10
 Truist Financial,TFC,2024,0,,11,83,6
 Truist Financial,TFC,2025,3,ENT,44,62,16
 T. Rowe Price,TROW,2024,3,ENT,0,75,8
-T. Rowe Price,TROW,2025,3,ENT,0,71,7
+T. Rowe Price,TROW,2025,30,ADV CREDIT ENT RISKM,0,57,7
 The Travelers Companies,TRV,2024,2,OPS,33,85,20
 The Travelers Companies,TRV,2025,0,,11,96,27
 U.S. Bancorp,USB,2024,3,ENT,0,75,4
