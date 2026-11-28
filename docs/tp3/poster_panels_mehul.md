@@ -6,7 +6,7 @@
 - Bar set first: **overclaims ≤ 5%**. We'd rather miss a real use than invent one.
 - Agent vs. people on unseen passages: **81% exact, 0 overclaims**.
 - Rerun from scratch by a teammate: **identical scores**.
-- People reviewed **195 of 200** flagged labels; kept the agent's level on 72%.
+- People decided **all 200** labels the guardrail flagged; on the first 195 they kept the agent's level 72% of the time.
 - New firm types (insurers, asset managers, payments, exchanges): **2 overclaims in 40 (5%)**, both borderline risk talk.
 
 *Visual idea:* a row of 6 check marks (one per check), each with its number.
