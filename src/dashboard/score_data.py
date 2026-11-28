@@ -26,6 +26,15 @@ SECTOR_INDEX_FILE = (
     / "sector_index.csv"
 )
 
+SP500_SECTOR_INDEX_FILE = (
+    Path(__file__).resolve().parents[2]
+    / "data"
+    / "processed"
+    / "sec"
+    / "sp500_financials"
+    / "sector_index.csv"
+)
+
 SCORE_COLUMNS = (
     "company",
     "ticker",
@@ -323,8 +332,15 @@ def load_company_scores(path: Path = SCORES_FILE) -> tuple[CompanyYearScore, ...
     return tuple(sorted(scores, key=lambda score: (score.ticker, score.fiscal_year)))
 
 
-def load_sector_index(path: Path = SECTOR_INDEX_FILE) -> tuple[SectorYearIndex, ...]:
-    """Load and validate the equal- and cap-weighted sector index."""
+def load_sector_index(
+    path: Path = SECTOR_INDEX_FILE,
+    allowed_tickers: frozenset[str] | None = SECTOR_FIRM_TICKERS,
+) -> tuple[SectorYearIndex, ...]:
+    """Load and validate the equal- and cap-weighted sector index.
+
+    allowed_tickers limits which firms may appear (the six-firm pilot by default);
+    pass None for the S&P 500 Financials index, which covers any listed firm.
+    """
     with path.open(newline="", encoding="utf-8-sig") as source:
         reader = csv.DictReader(source)
         if reader.fieldnames is None:
@@ -357,7 +373,9 @@ def load_sector_index(path: Path = SECTOR_INDEX_FILE) -> tuple[SectorYearIndex, 
                 raise ValueError(
                     f"line {line}: firms must contain {n_firms} unique ticker(s)"
                 )
-            non_core_firms = sorted(set(firms) - SECTOR_FIRM_TICKERS)
+            non_core_firms = (
+                sorted(set(firms) - allowed_tickers) if allowed_tickers is not None else []
+            )
             if non_core_firms:
                 raise ValueError(
                     f"line {line}: sector index includes non-core ticker(s): "
@@ -379,6 +397,13 @@ def load_sector_index(path: Path = SECTOR_INDEX_FILE) -> tuple[SectorYearIndex, 
     if not rows:
         raise ValueError("sector index CSV contains no fiscal-year rows")
     return tuple(sorted(rows, key=lambda row: row.fiscal_year))
+
+
+def load_sp500_sector_index(
+    path: Path = SP500_SECTOR_INDEX_FILE,
+) -> tuple[SectorYearIndex, ...]:
+    """Load the 76-firm S&P 500 Financials sector index (the headline index, #134)."""
+    return load_sector_index(path, allowed_tickers=None)
 
 
 def validate_firm_labels(

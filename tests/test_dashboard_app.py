@@ -112,6 +112,27 @@ class DashboardAppTests(unittest.TestCase):
         ):
             self.assertTrue(any(button.key == key for button in app.button))
 
+    def test_sector_overview_leads_with_the_76_firm_index(self):
+        app = AppTest.from_file(str(APP_PATH)).run()
+
+        self.assertFalse(app.exception)
+        self.assertEqual(app.subheader[0].value, "S&P 500 Financials AI Use Index")
+        headline_chart = next(
+            json.loads(chart.proto.spec)
+            for chart in app.get("plotly_chart")
+            if "S&P 500 Financials · equal-weighted (AI-EW)"
+            in {trace.get("name") for trace in json.loads(chart.proto.spec).get("data", [])}
+        )
+        traces = {trace["name"]: trace for trace in headline_chart["data"]}
+        self.assertEqual(traces["S&P 500 Financials · equal-weighted (AI-EW)"]["x"], [2024, 2025])
+        self.assertEqual(traces["S&P 500 Financials · equal-weighted (AI-EW)"]["y"], [6.4, 8.9])
+        self.assertEqual(traces["S&P 500 Financials · cap-weighted (AI-CW)"]["y"], [6.6, 10.2])
+        headline_table = next(
+            table.value for table in app.dataframe if "Firms" in table.value.columns
+        )
+        self.assertEqual(headline_table["Firms"].tolist(), [76, 76])
+        self.assertIn("Six-Firm Pilot Index", [header.value for header in app.subheader])
+
     def test_csv_download_controls_are_above_their_data_tables(self):
         app = AppTest.from_file(str(APP_PATH)).run()
 
@@ -119,7 +140,11 @@ class DashboardAppTests(unittest.TestCase):
         downloads = {button.key: button for button in app.get("download_button")}
         self.assertEqual(
             set(downloads),
-            {"download_company_scores_csv", "download_sector_index_csv"},
+            {
+                "download_company_scores_csv",
+                "download_sector_index_csv",
+                "download_sp500_sector_index_csv",
+            },
         )
         self.assertEqual(
             downloads["download_company_scores_csv"].label,

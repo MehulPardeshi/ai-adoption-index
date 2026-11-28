@@ -18,6 +18,7 @@ from src.dashboard.score_data import (
     format_scenario_code,
     load_company_scores,
     load_sector_index,
+    load_sp500_sector_index,
     sector_index_csv,
     validate_firm_labels,
 )
@@ -94,6 +95,14 @@ class DashboardScoreDataTests(unittest.TestCase):
         self.assertTrue(all(row.n_firms == 6 for row in rows))
         self.assertEqual((rows[-1].ai_ew, rows[-1].ai_cw), (11.2, 8.0))
         self.assertNotIn("C", rows[-1].firms)
+
+    def test_loads_76_firm_sp500_index_without_the_core_firm_limit(self):
+        rows = complete_sector_index_years(load_sp500_sector_index())
+
+        self.assertEqual([row.fiscal_year for row in rows], [2024, 2025])
+        self.assertTrue(all(row.n_firms == 76 for row in rows))
+        self.assertEqual((rows[-1].ai_ew, rows[-1].ai_cw), (8.9, 10.2))
+        self.assertIn("V", rows[-1].firms)
 
     def test_sector_index_csv_exports_complete_years_with_source_columns(self):
         rows = complete_sector_index_years(load_sector_index())

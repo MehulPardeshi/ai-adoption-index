@@ -21,6 +21,7 @@ from src.dashboard.score_data import (
     format_scenario_code,
     load_company_scores,
     load_sector_index,
+    load_sp500_sector_index,
     sector_index_csv,
     validate_firm_labels,
 )
@@ -200,14 +201,15 @@ st.markdown(
 )
 st.title(book_title("AI Adoption Index | Financial Firms"))
 st.write(
-    "Explore annual SEC disclosure scores for individual firms and the six-firm "
-    "equal-weighted and market-cap-weighted index."
+    "Explore the AI Use Index for the 76 S&P 500 Financials, annual SEC disclosure "
+    "scores for individual firms, and the six-firm pilot index."
 )
 with st.container(key="global_disclaimer"):
     st.warning(
         "**Label coverage:** 80 of 277 passages have human-agreed labels; the remainder "
-        "use AI-draft labels. Scores summarize SEC disclosures and are not verified "
-        "measures of firm-wide AI adoption."
+        "use AI-draft labels. The 76-firm sector index uses the AI agent's labels; "
+        "all 200 labels the agent was unsure about were decided by people. Scores "
+        "summarize SEC disclosures and are not verified measures of firm-wide AI adoption."
     )
 
 score_data_error = None
@@ -230,12 +232,104 @@ try:
 except (OSError, ValueError, csv.Error) as exc:
     sector_index_error = str(exc)
 
+sp500_index_error = None
+sp500_index = None
+try:
+    sp500_index = complete_sector_index_years(load_sp500_sector_index())
+    if not sp500_index:
+        sp500_index_error = "No complete fiscal-year rows are available."
+except (OSError, ValueError, csv.Error) as exc:
+    sp500_index_error = str(exc)
+
 sector_tab, company_tab, scoring_tab, about_tab = st.tabs(
     ["Sector Overview", "Company Scores", "Scoring Method", "About the Data"]
 )
 
 with sector_tab:
-    st.subheader("Six-Firm Financial-Company Index")
+    st.subheader("S&P 500 Financials AI Use Index")
+    st.write(
+        "The headline index covers the financial firms in the S&P 500 (76 firms: banks, "
+        "insurers, asset managers, brokers, payment firms and exchanges). Each firm gets "
+        "an AI Use Score per fiscal year from its 10-K and 10-Qs. The equal-weighted index "
+        "(AI-EW) is the simple average; the cap-weighted index (AI-CW) weights each firm "
+        "by the public float on the cover page of the same year's 10-K."
+    )
+    if sp500_index_error:
+        st.error(f"Could not display the 76-firm index: {sp500_index_error}")
+    elif sp500_index:
+        latest_sp500 = sp500_index[-1]
+        headline_columns = st.columns(3)
+        headline_columns[0].metric("Latest complete fiscal year", latest_sp500.fiscal_year)
+        headline_columns[1].metric("Firms in index", latest_sp500.n_firms)
+        headline_columns[2].metric(
+            "AI Use Index (equal / cap weighted)",
+            f"{latest_sp500.ai_ew:.1f} / {latest_sp500.ai_cw:.1f}",
+        )
+        sp500_years = [row.fiscal_year for row in sp500_index]
+        sp500_chart = go.Figure()
+        for name, attribute, color in (
+            ("S&P 500 Financials · equal-weighted (AI-EW)", "ai_ew", CHART_PALETTE[0]),
+            ("S&P 500 Financials · cap-weighted (AI-CW)", "ai_cw", CHART_PALETTE[1]),
+        ):
+            sp500_chart.add_trace(
+                go.Scatter(
+                    name=name,
+                    x=sp500_years,
+                    y=[getattr(row, attribute) for row in sp500_index],
+                    mode="lines+markers",
+                    line={"color": color, "width": 3},
+                    marker={"size": 8},
+                    hovertemplate="%{x}: %{y:.1f}<extra>%{fullData.name}</extra>",
+                )
+            )
+        sp500_chart.update_layout(
+            **chart_layout("Annual AI Use Index, 76 firms", "AI Use Index (0–100)")
+        )
+        sp500_chart.update_xaxes(dtick=1)
+        sp500_chart.update_yaxes(rangemode="tozero")
+        st.plotly_chart(sp500_chart, width="stretch", config={"displayModeBar": False})
+        st.caption(
+            "FY2024 and FY2025 are the complete years for the 76-firm run; FY2026 is "
+            "incomplete and hidden. Ares Management's FY2025 public float is an estimate "
+            "(its 10-K cover page has a typo). In FY2025 the cap-weighted index is higher "
+            "because large payment networks (Visa, Mastercard) score high."
+        )
+        render_table_download(
+            key="download_sp500_sector_index_csv",
+            label="Download 76-firm sector index (CSV)",
+            data=sector_index_csv(sp500_index),
+            filename="ai_adoption_index_sp500_financials_index.csv",
+            description=(
+                "Download the complete-year 76-firm index shown below, with both "
+                "weighting methods, total public float, and the firms included."
+            ),
+        )
+        st.dataframe(
+            pd.DataFrame(
+                [
+                    {
+                        "Fiscal year": row.fiscal_year,
+                        "Firms": row.n_firms,
+                        "AI-EW (equal-weighted)": row.ai_ew,
+                        "AI-CW (cap-weighted)": row.ai_cw,
+                        "Total public float (USD)": row.total_public_float_usd,
+                    }
+                    for row in sp500_index
+                ]
+            ),
+            column_config={
+                "Fiscal year": st.column_config.NumberColumn(format="%d"),
+                "Firms": st.column_config.NumberColumn(format="%d"),
+                "AI-EW (equal-weighted)": st.column_config.NumberColumn(format="%.1f"),
+                "AI-CW (cap-weighted)": st.column_config.NumberColumn(format="%.1f"),
+                "Total public float (USD)": st.column_config.NumberColumn(format="$%d"),
+            },
+            hide_index=True,
+            width="stretch",
+        )
+
+    st.divider()
+    st.subheader("Six-Firm Pilot Index")
     st.write(
         "Here, “financial sector” means our selected six-company proof-of-concept sample, "
         "not every financial-services firm or a standard market-sector index. The sample "
