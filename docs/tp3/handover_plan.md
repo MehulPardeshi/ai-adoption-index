@@ -14,7 +14,7 @@
 
 ## The handover meeting: Thu Dec 3, 10 am, Zoom (#191)
 Snehal sends the invite; Shu records. About 30 minutes:
-1. **5 min** Result: FY2025 index 8.6 equal / 10.2 cap-weighted; talk ≠ use (Snehal)
+1. **5 min** Result: FY2025 index 8.9 equal / 10.2 cap-weighted; talk ≠ use (Snehal)
 2. **10 min** Live dashboard: firm drill-down, method page, CSV download (Snehal / Yen-Chu)
 3. **5 min** How we checked it: overclaim bar, human review, round 3 (Mehul)
 4. **5 min** How to refresh it next year: skill folder + user guide (Shu)

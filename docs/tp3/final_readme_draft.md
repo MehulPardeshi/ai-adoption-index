@@ -8,7 +8,7 @@
 
 **How much do large U.S. financial firms actually *use* AI, as opposed to just *talking* about it?** We read every 10-K and 10-Q of the 76 S&P 500 Financials firms with an AI agent, had people check its work, and turned it into a yearly index on a [live dashboard](https://ai-adoption-index.streamlit.app).
 
-**Headline (FY2025):** sector AI Use Score **8.6** (equal-weighted) / **10.2** (market-cap-weighted), up from 6.4 / 6.6 in FY2024. 65 of 76 firms disclose some AI use or plans; 11 disclose none.
+**Headline (FY2025):** sector AI Use Score **8.9** (equal-weighted) / **10.2** (market-cap-weighted), up from 6.4 / 6.6 in FY2024. 65 of 76 firms disclose some AI use or plans; 11 disclose none.
 
 <!-- Snehal: concept visual here (pipeline diagram: filings → agent → human check → score → dashboard) -->
 
@@ -29,7 +29,7 @@
 
 ## 3. Results · owner: Yen-Chu (+ Snehal: chart)
 *(starter)*
-- FY2025 index **8.6 EW / 10.2 CW**. Cap-weighted is higher because Visa (45) and Mastercard (27) score high and carry weight, while Berkshire (0) and JPMorgan (3) disclose little.
+- FY2025 index **8.9 EW / 10.2 CW**. Cap-weighted is higher because Visa (45) and Mastercard (27) score high and carry weight, while Berkshire (0) and JPMorgan (3) disclose little.
 - Highest FY2025 scores: Robinhood 48, Citi 48, Visa 45, FactSet 45, Nasdaq 38.
 - **Talk ≠ use:** on the pilot, Dong et al.'s AI word count tracks talk (ρ 0.78) more than use (ρ 0.58).
 
