@@ -24,8 +24,8 @@
 | Labels: 80 passages × 3 raters, agreed labels for the 58 disagreements | ✅ Nov 7 |
 | Agent (DeepSeek, 7 tools, guardrails) | ✅ runs end to end; round 2 scored against the agreed labels: 81% on unseen passages, 0 overclaims (#147); ✅ 76-firm S&P 500 Financials run with 10-Ks **and 10-Qs** (#168, #176): 606 filings, 2,353 passages, 200 held for a person (#170) |
 | All 6 evaluation checks | ✅ done ([evaluation plan](docs/part3-metrics/evaluation_plan.md)) |
-| Dashboard (Streamlit) | ✅ consensus-based company scores plus equal-/market-cap-weighted six-firm overview (#132); ✅ live at [ai-adoption-index.streamlit.app](https://ai-adoption-index.streamlit.app) (#30) with CSV downloads (#155) |
-| Sector index (equal- and market-cap-weighted) | ✅ v0 on the 6 PoC firms (#146): FY2025 11.2 equal-weighted, 8.0 cap-weighted; ✅ 76-firm index from the reviewed scores (#187): FY2025 **8.9 equal-weighted, 10.2 cap-weighted** (all 200 held labels decided by people, #205) (FY2024: 6.4 / 6.6; files in `data/processed/sec/sp500_financials/sector_index*.csv`, [run report](docs/part6-agent/sp500_financials_run.md)); ✅ round 3 on the new firm types (#169): 2 overclaims in 40 (5%, [results](docs/part3-metrics/labeling_round_3/results_round3.md)); next: final rerun, and the 76-firm index on the dashboard (#134) |
+| Dashboard (Streamlit) | Final reviewed 76-firm sector index and company scores, with the six-firm pilot retained separately; live at [ai-adoption-index.streamlit.app](https://ai-adoption-index.streamlit.app) (#30) with CSV downloads |
+| Sector index (equal- and market-cap-weighted) | Final 76-firm index: FY2025 8.9 equal-weighted / 10.2 cap-weighted, FY2024 6.4 / 6.6; all 200 held labels reviewed; now shown on the dashboard |
 | Julie follow-up | ✅ Nov 10 ([minutes](meetings/2026-11-10-client.md)): broad headline agreed; 10-Q check done: team keeps the 10-Qs (Nov 19, #157; Julie approved Nov 23); data download ✅; next: method page on the dashboard (#156), handover per Dr. Chung |
 | **TP2: progress report** | ✅ submitted Fri Nov 13 ([PDF](docs/tp2/TP2_progress_report_Team5.pdf), [text](docs/tp2/progress_report.md)) |
 | **TP3: final presentation, paper discussion, SKILL.md, handover** | In-person poster prep + run-through Tue Dec 1, 10–11 am · **final Thu Dec 3** ([plan and split](docs/tp3/paper_discussion_plan.md); TP3 issues on the [board](https://github.com/users/MehulPardeshi/projects/1)) |
@@ -63,7 +63,7 @@ cp .env.example .env                          # only needed for the agent: add D
 
 The full refresh routine (download → agent → human review → score → dashboard → check) is in the skill file [`skills/ai-adoption-index/SKILL.md`](skills/ai-adoption-index/SKILL.md). Agent details are in [`docs/part6-agent/agent_design.md`](docs/part6-agent/agent_design.md).
 
-The dashboard reads individual annual scores from `data/processed/sec/company_scores_consensus.csv` and the six-firm sector series from `data/processed/sec/sector_index.csv`. It hides partial FY2026, keeps unavailable company-years distinct from zero, and does not provide passage-level evidence drill-down.
+The dashboard reads reviewed company scores from `data/processed/sec/sp500_financials/agent_scores_reviewed.csv` and `sector_index_firms.csv`, with the sector series from `data/processed/sec/sp500_financials/sector_index.csv`. The Six-Firm Pilot tab retains the earlier pilot data. The dashboard hides partial FY2026, keeps unavailable details distinct from zero, and does not provide passage-level evidence drill-down.
 
 ## Where things live
 | Folder | What's in it |

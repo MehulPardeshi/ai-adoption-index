@@ -18,6 +18,18 @@ SCORES_FILE = (
     / "company_scores_consensus.csv"
 )
 
+FINAL_DATA_DIR = (
+    Path(__file__).resolve().parents[2]
+    / "data"
+    / "processed"
+    / "sec"
+    / "sp500_financials"
+)
+REVIEWED_SCORES_FILE = FINAL_DATA_DIR / "agent_scores_reviewed.csv"
+SECTOR_FIRM_SCORES_FILE = FINAL_DATA_DIR / "sector_index_firms.csv"
+FINAL_SECTOR_INDEX_FILE = FINAL_DATA_DIR / "sector_index.csv"
+FINAL_FIRMS_FILE = FINAL_DATA_DIR / "firms.csv"
+
 SECTOR_INDEX_FILE = (
     Path(__file__).resolve().parents[2]
     / "data"
@@ -66,14 +78,14 @@ SCORE_METRIC_HELP = {
         "specific deployed (D2), general deployed (D1), or planned (P) evidence is weighted "
         "3, 1, or 0.5; enterprise-wide (ENT) evidence can count once. The total is scaled "
         "by 33 and capped at 100. It measures scored disclosures, not verified firm-wide adoption. "
-        "The current score file combines human-agreed labels for 80 of 277 passages with AI-draft labels."
+        "The 76-firm score file uses agent labels, with all held passages reviewed by people."
     ),
     "Readiness Score": (
         "A 0–100 disclosure score for AI governance, talent, and investment "
         "enablers, using the same 3/1/0.5 weights for D2, D1, and P evidence and scaling "
         "the total by 9. "
-        "It is not a comprehensive assessment of organizational readiness. The current score "
-        "file combines human-agreed labels for 80 of 277 passages with AI-draft labels."
+        "It is not a comprehensive assessment of organizational readiness. The 76-firm "
+        "score file uses agent labels, with all held passages reviewed by people."
     ),
     "Talk Ratio (%)": (
         "The percentage of substantive AI passages labeled N (no evidence of the firm's own "
@@ -91,9 +103,9 @@ class CompanyYearScore:
     fiscal_year: int
     ai_use_score: int
     scenarios_with_use: tuple[str, ...]
-    readiness_score: int
+    readiness_score: int | None
     talk_ratio_pct: int | None
-    substantive_ai_passages: int
+    substantive_ai_passages: int | None
 
 
 @dataclass(frozen=True)
@@ -323,8 +335,91 @@ def load_company_scores(path: Path = SCORES_FILE) -> tuple[CompanyYearScore, ...
     return tuple(sorted(scores, key=lambda score: (score.ticker, score.fiscal_year)))
 
 
-def load_sector_index(path: Path = SECTOR_INDEX_FILE) -> tuple[SectorYearIndex, ...]:
+def load_firm_labels(path: Path = FINAL_FIRMS_FILE) -> dict[str, str]:
+    """Load ticker-to-company labels for the full S&P 500 Financials sample."""
+    with path.open(newline="", encoding="utf-8-sig") as source:
+        reader = csv.DictReader(source)
+        if not reader.fieldnames or not {"ticker", "company"}.issubset(reader.fieldnames):
+            raise ValueError("firm list must include ticker and company columns")
+        labels = {}
+        for line, row in enumerate(reader, start=2):
+            ticker = _required_text(row, "ticker", line)
+            company = _required_text(row, "company", line)
+            if ticker in labels:
+                raise ValueError(f"line {line}: duplicate firm ticker {ticker}")
+            labels[ticker] = company
+    if not labels:
+        raise ValueError("firm list contains no firms")
+    return labels
+
+
+def load_final_company_scores() -> tuple[CompanyYearScore, ...]:
+    """Load reviewed company metrics and include zero-score index members."""
+    labels = load_firm_labels()
+    reviewed = load_company_scores(REVIEWED_SCORES_FILE)
+    validate_firm_labels(reviewed, labels)
+    reviewed_by_key = {
+        (score.ticker, score.fiscal_year): score for score in reviewed
+    }
+
+    with SECTOR_FIRM_SCORES_FILE.open(newline="", encoding="utf-8-sig") as source:
+        reader = csv.DictReader(source)
+        required = {"fiscal_year", "ticker", "ai_use_score"}
+        if not reader.fieldnames or not required.issubset(reader.fieldnames):
+            raise ValueError("sector firm scores are missing required columns")
+        scores = []
+        seen_keys = set()
+        for line, row in enumerate(reader, start=2):
+            if None in row:
+                raise ValueError(f"line {line}: row contains more values than the header")
+            fiscal_year = _integer(row, "fiscal_year", line, minimum=1900)
+            ticker = _required_text(row, "ticker", line)
+            if ticker not in labels:
+                raise ValueError(f"line {line}: unknown firm ticker {ticker}")
+            score_value = _float(row, "ai_use_score", line, minimum=0, maximum=100)
+            if not score_value.is_integer():
+                raise ValueError(f"line {line}: AI Use Score must be a whole number")
+            ai_use_score = int(score_value)
+            key = (ticker, fiscal_year)
+            if key in seen_keys:
+                raise ValueError(f"line {line}: duplicate firm score for {ticker} {fiscal_year}")
+            seen_keys.add(key)
+
+            detail = reviewed_by_key.get(key)
+            if detail and detail.ai_use_score != ai_use_score:
+                raise ValueError(
+                    f"line {line}: reviewed score for {ticker} {fiscal_year} "
+                    "does not match the sector index firm score"
+                )
+            scores.append(
+                CompanyYearScore(
+                    company=labels[ticker],
+                    ticker=ticker,
+                    fiscal_year=fiscal_year,
+                    ai_use_score=ai_use_score,
+                    scenarios_with_use=detail.scenarios_with_use if detail else (),
+                    readiness_score=detail.readiness_score if detail else None,
+                    talk_ratio_pct=detail.talk_ratio_pct if detail else None,
+                    substantive_ai_passages=(
+                        detail.substantive_ai_passages if detail else None
+                    ),
+                )
+            )
+
+    if not scores:
+        raise ValueError("sector firm score file contains no company-year rows")
+    return tuple(sorted(scores, key=lambda score: (score.ticker, score.fiscal_year)))
+
+
+def load_sector_index(
+    path: Path = SECTOR_INDEX_FILE,
+    *,
+    allowed_firms: Iterable[str] | None = None,
+) -> tuple[SectorYearIndex, ...]:
     """Load and validate the equal- and cap-weighted sector index."""
+    allowed_tickers = set(
+        SECTOR_FIRM_TICKERS if allowed_firms is None else allowed_firms
+    )
     with path.open(newline="", encoding="utf-8-sig") as source:
         reader = csv.DictReader(source)
         if reader.fieldnames is None:
@@ -357,7 +452,7 @@ def load_sector_index(path: Path = SECTOR_INDEX_FILE) -> tuple[SectorYearIndex, 
                 raise ValueError(
                     f"line {line}: firms must contain {n_firms} unique ticker(s)"
                 )
-            non_core_firms = sorted(set(firms) - SECTOR_FIRM_TICKERS)
+            non_core_firms = sorted(set(firms) - allowed_tickers)
             if non_core_firms:
                 raise ValueError(
                     f"line {line}: sector index includes non-core ticker(s): "

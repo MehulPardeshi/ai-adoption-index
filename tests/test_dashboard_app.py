@@ -10,17 +10,23 @@ APP_PATH = Path(__file__).resolve().parents[1] / "src" / "dashboard" / "app.py"
 
 
 class DashboardAppTests(unittest.TestCase):
-    def test_dashboard_uses_consensus_scores_and_real_data_views(self):
+    def test_dashboard_uses_final_reviewed_scores_and_real_data_views(self):
         app = AppTest.from_file(str(APP_PATH)).run()
 
         self.assertFalse(app.exception)
         self.assertEqual(app.title[0].value, "AI Adoption Index | Financial Firms")
         self.assertEqual(
             [tab.label for tab in app.tabs],
-            ["Sector Overview", "Company Scores", "Scoring Method", "About the Data"],
+            [
+                "Sector Index",
+                "Company Scores",
+                "Six-Firm Pilot",
+                "Scoring Method",
+                "About the Data",
+            ],
         )
-        self.assertIn("80 of 277 passages", app.warning[0].value)
-        self.assertIn("AI-draft labels", app.warning[0].value)
+        self.assertIn("all 200 passages held for review", app.warning[0].value)
+        self.assertIn("agent labels", app.warning[0].value)
         self.assertFalse(any("Fictional" in tab.label for tab in app.tabs))
 
         year_selector = next(
@@ -28,26 +34,21 @@ class DashboardAppTests(unittest.TestCase):
             for selector in app.selectbox
             if selector.label == "Fiscal year for firm comparison"
         )
-        self.assertEqual(list(year_selector.options), ["2023", "2024", "2025"])
+        self.assertEqual(list(year_selector.options), ["2024", "2025"])
 
         company_table = next(
             table.value
             for table in app.dataframe
             if "Ticker" in table.value.columns
         )
-        self.assertNotIn(2026, company_table["Fiscal year"].tolist())
-        citi_row = company_table.loc[company_table["Ticker"] == "C"].iloc[0]
-        self.assertEqual(citi_row["AI Use Score"], 53)
-        self.assertIn(
-            "RISKM — Risk and finance models",
-            citi_row["Scenarios with use"],
-        )
+        self.assertEqual(len(company_table), 76)
+        self.assertEqual(company_table["Fiscal year"].unique().tolist(), [2025])
 
         about_text = "\n".join(element.value for element in app.markdown)
-        self.assertIn("company_scores_consensus.csv", about_text)
-        self.assertIn("80 of 277 passages have human-agreed labels", about_text)
-        self.assertIn("sector_index.csv", about_text)
-        self.assertIn("Citigroup is a benchmark and is excluded", about_text)
+        self.assertIn("agent_scores_reviewed.csv", about_text)
+        self.assertIn("All 200 passages held for review", about_text)
+        self.assertIn("sp500_financials/sector_index.csv", about_text)
+        self.assertIn("separate six-firm pilot tab", about_text)
         self.assertIn("does not provide passage-level drill-down", about_text)
 
         scoring_text = "\n".join(element.value for element in app.markdown)
@@ -73,7 +74,7 @@ class DashboardAppTests(unittest.TestCase):
 
         self.assertFalse(app.exception)
         self.assertIn(
-            "not every financial-services firm or a standard market-sector index",
+            "76 S&P 500 Financials firms",
             "\n".join(element.value for element in app.markdown),
         )
         sector_chart = next(
@@ -89,19 +90,19 @@ class DashboardAppTests(unittest.TestCase):
             }
         )
         traces = {trace["name"]: trace for trace in sector_chart["data"]}
-        self.assertEqual(traces["Equal-weighted (AI-EW)"]["x"], [2023, 2024, 2025])
-        self.assertEqual(traces["Equal-weighted (AI-EW)"]["y"], [4.0, 7.0, 11.2])
-        self.assertEqual(traces["Market-cap-weighted (AI-CW)"]["y"], [3.2, 6.7, 8.0])
+        self.assertEqual(traces["Equal-weighted (AI-EW)"]["x"], [2024, 2025])
+        self.assertEqual(traces["Equal-weighted (AI-EW)"]["y"], [6.4, 8.9])
+        self.assertEqual(traces["Market-cap-weighted (AI-CW)"]["y"], [6.6, 10.2])
 
         sector_table = next(
             table.value
             for table in app.dataframe
             if "Firms in index" in table.value.columns
         )
-        self.assertEqual(sector_table["Firms in index"].tolist(), [6, 6, 6])
+        self.assertEqual(sector_table["Firms in index"].tolist(), [76, 76])
         self.assertEqual(
             sector_table["Fiscal year"].tolist(),
-            [2023, 2024, 2025],
+            [2024, 2025],
         )
         for key in (
             "sector_help_fiscal_year",
@@ -112,6 +113,14 @@ class DashboardAppTests(unittest.TestCase):
         ):
             self.assertTrue(any(button.key == key for button in app.button))
 
+        pilot_table = next(
+            table.value
+            for table in app.dataframe
+            if "Firms in index" in table.value.columns
+            and table.value["Firms in index"].tolist() == [6, 6, 6]
+        )
+        self.assertEqual(pilot_table["Fiscal year"].tolist(), [2023, 2024, 2025])
+
     def test_csv_download_controls_are_above_their_data_tables(self):
         app = AppTest.from_file(str(APP_PATH)).run()
 
@@ -119,7 +128,12 @@ class DashboardAppTests(unittest.TestCase):
         downloads = {button.key: button for button in app.get("download_button")}
         self.assertEqual(
             set(downloads),
-            {"download_company_scores_csv", "download_sector_index_csv"},
+            {
+                "download_company_scores_csv",
+                "download_sector_index_csv",
+                "download_pilot_company_scores_csv",
+                "download_pilot_sector_index_csv",
+            },
         )
         self.assertEqual(
             downloads["download_company_scores_csv"].label,
@@ -137,23 +151,11 @@ class DashboardAppTests(unittest.TestCase):
         self.assertTrue(company_download.proto.url.endswith(".csv"))
         self.assertTrue(sector_download.proto.url.endswith(".csv"))
 
-    def test_sector_table_help_explains_the_selected_six_company_sample(self):
+    def test_pilot_view_keeps_the_six_company_sample_and_citi_benchmark(self):
         app = AppTest.from_file(str(APP_PATH)).run()
-        help_button = next(
-            button
-            for button in app.button
-            if button.key == "sector_help_firms_in_index"
-        )
-        help_button.click()
-        app.run()
-
-        self.assertTrue(
-            any(
-                "JPMorgan Chase, Bank of America, Capital One" in info.value
-                and "Citigroup is a benchmark and is excluded" in info.value
-                for info in app.info
-            )
-        )
+        markdown = "\n".join(element.value for element in app.markdown)
+        self.assertIn("JPMorgan Chase, Bank of America, Capital One", markdown)
+        self.assertIn("Citigroup remains an individual-company benchmark", markdown)
 
     def test_missing_company_year_remains_unavailable_in_table(self):
         app = AppTest.from_file(str(APP_PATH)).run()
@@ -162,7 +164,7 @@ class DashboardAppTests(unittest.TestCase):
             for selector in app.selectbox
             if selector.label == "Fiscal year for firm comparison"
         )
-        year_selector.set_value("2023")
+        year_selector.set_value("2024")
         app.run()
 
         company_table = next(
@@ -170,9 +172,11 @@ class DashboardAppTests(unittest.TestCase):
             for table in app.dataframe
             if "Ticker" in table.value.columns
         )
-        citi_row = company_table.loc[company_table["Ticker"] == "C"].iloc[0]
-        self.assertEqual(citi_row["Status"], "No score available")
-        self.assertTrue(pd.isna(citi_row["AI Use Score"]))
+        berkshire_row = company_table.loc[company_table["Ticker"] == "BRK.B"].iloc[0]
+        self.assertEqual(berkshire_row["Status"], "AI Use Score only")
+        self.assertEqual(berkshire_row["AI Use Score"], 0)
+        self.assertTrue(pd.isna(berkshire_row["Readiness Score"]))
+        self.assertTrue(pd.isna(berkshire_row["Scenarios with use"]))
 
     def test_metric_help_explains_score_definition_and_limitations(self):
         app = AppTest.from_file(str(APP_PATH)).run()
@@ -185,7 +189,7 @@ class DashboardAppTests(unittest.TestCase):
         self.assertTrue(
             any(
                 "3, 1, or 0.5" in info.value
-                and "80 of 277 passages" in info.value
+                and "all held passages reviewed by people" in info.value
                 for info in app.info
             )
         )
