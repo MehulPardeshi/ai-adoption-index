@@ -58,7 +58,7 @@ Full text: [responsible_ai.md](responsible_ai.md) (v0.5). Short version: designe
 
 ## 7. What's next · owner: Mehul (starter) → team
 *(starter)*
-- Settle whether AI in products sold to clients counts as the firm's own use (Visa alone is 7.8% of FY2025 float).
+- Show AI in products sold to clients as its own figure. Today it counts as the firm's own use (team decision, Nov 24), which lifts payment firms, exchanges and brokers; Visa alone is 7.8% of FY2025 float.
 - Add retirement-plan recordkeepers outside the S&P 500 (the client's chapter focus) and FY2026 once complete.
 - Add earnings-call transcripts if a licence allows public use.
 - Grow the human answer key beyond 80 passages, especially for insurers and exchanges.
