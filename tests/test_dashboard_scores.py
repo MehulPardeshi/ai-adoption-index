@@ -207,7 +207,7 @@ class DashboardScoreDataTests(unittest.TestCase):
             {"AI Use Score", "Readiness Score", "Talk Ratio (%)"},
         )
         self.assertIn("not verified firm-wide adoption", SCORE_METRIC_HELP["AI Use Score"])
-        self.assertIn("80 of 277 passages", SCORE_METRIC_HELP["AI Use Score"])
+        self.assertIn("all held passages reviewed by people", SCORE_METRIC_HELP["AI Use Score"])
         self.assertIn("governance, talent, and investment", SCORE_METRIC_HELP["Readiness Score"])
         self.assertIn("percentage of substantive AI passages labeled N", SCORE_METRIC_HELP["Talk Ratio (%)"])
 
