@@ -1,6 +1,6 @@
 # Responsible AI (TP3 README section, DRAFT)
 
-> **Owner:** Mehul (Responsible AI + Evaluation lead); Logan adds the data and legal-sourcing part from the [ethics memo](../part1-sourcing/ethics_memo.md). **Status:** draft v0.6, Nov 24 (round 3 result, #169). Covers course requirements 5 (evaluation), 6 (protecting data) and 7 (guardrails, with vs. without).
+> **Owner:** Mehul (Responsible AI + Evaluation lead); Logan adds the data and legal-sourcing part from the [ethics memo](../part1-sourcing/ethics_memo.md). **Status:** v1.0, Nov 30 (Logan's retention and attribution part added, #139; round 3 result, #169). Covers course requirements 5 (evaluation), 6 (protecting data) and 7 (guardrails, with vs. without).
 
 ## The risk we designed against
 The main harm an AI adoption index can do is **overclaiming**: saying a company uses AI when its filing doesn't support it. Readers (researchers, the client's book chapter) could repeat a false claim about a named company. So the whole system follows one rule: **rather miss a real use than claim one the filing doesn't support.** Our bar is overclaims ≤ 5%, measured against people.
@@ -43,7 +43,8 @@ The agent was checked on banks. The sector index adds insurers, asset managers a
 - **AI provider:** DeepSeek's terms give no fixed deletion deadline, so we send only public SEC text and no secrets. The team accepted that residual risk on Oct 25. The API key lives in a local `.env` file, never in the repo.
 - **No client data** is involved. The client's identity is shared only with her permission (given Oct 1).
 - **Public release:** our faculty advisor approved sharing the product and repo publicly (Nov 23). The public final-product repo (#190) leaves out team admin files (meeting notes, labeling workbooks).
-- *(Logan: add retention and attribution from ethics memo §§4–5.)*
+- **Data storage and retention (Logan):** Keep permitted raw documents in gitignored `data/raw/` on access-controlled team devices, not in GitHub. Retain permitted derived labels, scores and cited paraphrases in `data/processed/`; necessary SEC excerpts may remain in `data/interim/` with source links. The ethics memo proposes deleting raw copies within 30 days after final grading unless a documented reproducibility need and applicable permissions justify longer retention; this schedule remains subject to team adoption. Bloomberg copies follow the separate library-approved retention arrangement and remain in restricted CMU-only storage, with no public transcript text. The proposed deletion schedule applies to team-held copies, not data retained by the AI provider.
+- **Attribution and citation (Logan):** Record each source's company, document type, reporting period, filing/publication date, source URL, passage locator and retrieval date. Preserve source notices and clearly distinguish direct quotations from paraphrases. Cite the original filing alongside retained SEC excerpts so readers can trace the evidence. Educational use or a short quotation alone does not establish permission to reuse other material. See the [ethics memo, §§4–5](../part1-sourcing/ethics_memo.md#4-data-storage-and-retention).
 
 ## 6. Reproducible and auditable
 - Temperature 0, and every model answer is cached and logged with its model tag and prompt version.
