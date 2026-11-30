@@ -56,6 +56,8 @@ Full text: [responsible_ai.md](responsible_ai.md) (v0.5). Short version: designe
 ## 6. Research foundation · owner: Logan (+ Shu: Dong lines)
 *(per Dr. Chung: paper link, abstract, 3–4 talking points.)* Babina, Fedyk, He & Hodson (2024), *Artificial intelligence, firm growth, and product innovation*, JFE 151, 103745, https://doi.org/10.1016/j.jfineco.2023.103745. Talking points: motivation · how their method relates to ours · how we build on it (licensed job-posting data → agentic reading of public filings) · what we add. Related: Dong, Doukas & Zhang (2026); the [Evident AI Index](https://evidentinsights.com/ai-index/). Starter text: [paper_discussion_plan.md](paper_discussion_plan.md).
 
+**How we differ from Dong et al. (Shu):** Dong, Doukas & Zhang (2026, SSRN working paper) score each firm's AI engagement by counting about 500 AI terms in the full 10-K text, which shows how much a firm talks about AI but not whether it uses it. We read each AI passage with an agent that decides whether it describes the firm's own use, a plan or just risk talk, and must quote the sentence it relied on. On our six pilot firms, their count tracks talk (ρ 0.78) more than our use score (ρ 0.58), a direction rather than a finding with six firms, and it is why Capital One, with the most AI mentions and no specific use, would rank near the top on a word count.
+
 ## 7. What's next · owner: Mehul (starter) → team
 *(starter)*
 - Show AI in products sold to clients as its own figure. Today it counts as the firm's own use (team decision, Nov 24), which lifts payment firms, exchanges and brokers; Visa alone is 7.8% of FY2025 float.
@@ -87,7 +89,7 @@ Live dashboard · this repo (and the public final-product repo, #190) · user gu
 - **Mehul Pardeshi** ([@MehulPardeshi](https://github.com/MehulPardeshi)): project manager and Responsible AI + evaluation lead. Ran the client relationship with Snehal, designed the six evaluation checks and the human-review step, and kept the board, minutes and decisions in the repo.
 - **Yen-Chu Chen** ([@teddy0-0y](https://github.com/teddy0-0y)): Master of Information Systems Management student at CMU Heinz College, with a background in cybersecurity and AI governance (EY, Calamos Investments). On this project she built the SEC filing dataset and the equal- and cap-weighted sector index.
 - **Logan Mai** ([@MaiJialong](https://github.com/MaiJialong)): *(bio)*
-- **Shu Pu** ([@seanpushu](https://github.com/seanpushu)): *(bio)*
+- **Shu Pu** ([@seanpushu](https://github.com/seanpushu)): M.S. in Artificial Intelligence Systems Management (AIM) student at CMU Heinz College, with a background in LLM engineering from internships at China Telecom AI Technology. On this project he built the AI agent (DeepSeek, 7 custom tools and the quote-checking guardrail), ran it on all 76 S&P 500 Financials firms' 10-Ks and 10-Qs, and wrote the yearly refresh routine.
 - **Snehal Paliwal** ([@snehalpaliwal](https://github.com/snehalpaliwal)): *(bio)*
 
 CMU Heinz College, 95-891 Introduction to AI, Fall 2026 (Team 5). Faculty advisor: Dr. Tingting (Rachel) Chung. Client: Julie Agnew, William & Mary.

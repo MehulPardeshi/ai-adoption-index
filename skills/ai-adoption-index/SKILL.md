@@ -5,7 +5,7 @@ description: Refresh, run or extend the AI Adoption Index for financial-services
 
 # AI Adoption Index skill
 
-> **Status: DRAFT v0.3 (Mehul, Nov 21; 10-K + 10-Q rerun, live dashboard link; Shu to review).** TP3 course requirement 4: a skill folder the client (or her research assistants) can use to keep the index running after the project ends. Everything here points at code that already exists in this repo. Items not built yet are marked **(planned)**.
+> **Status: DRAFT v0.4 (Mehul, Nov 21; Shu's review Nov 29: commands checked against the code, SEC User-Agent and model settings in Setup, yearly refresh steps for the 76-firm index, model-change check).** TP3 course requirement 4: a skill folder the client (or her research assistants) can use to keep the index running after the project ends. Everything here points at code that already exists in this repo. Items not built yet are marked **(planned)**.
 
 ## What this skill does
 The index reads every paragraph in a firm's SEC filings that mentions AI and asks two questions:
@@ -26,14 +26,17 @@ The index reads every paragraph in a firm's SEC filings that mentions AI and ask
 git clone <repo URL> && cd ai-adoption-index
 python3 -m pip install -r requirements.txt
 ```
-Create a `.env` file in the repo root (it is gitignored):
+Create a `.env` file in the repo root (it is gitignored; never commit it):
 ```
 DEEPSEEK_API_KEY=<your key>
+SEC_USER_AGENT="<your name or organization> <your email>"
 ```
-For an offline dry run with no key, set `AGENT_LLM_PROVIDER=mock`. Model settings (`DEEPSEEK_MODEL`, `DEEPSEEK_MODEL_SNAPSHOT`) are in [`src/agent/config.py`](../../src/agent/config.py).
+- **SEC_USER_AGENT** is required by SEC's fair-access rules: EDGAR expects every request to say who is asking. Use your own name and email; the code's fallback names a team member, so set this before downloading.
+- **Any OpenAI-compatible model works.** The agent calls a standard `/chat/completions` API, so another provider only needs `.env` changes, not code: `DEEPSEEK_BASE_URL=<provider's API URL>`, `DEEPSEEK_MODEL=<model name>`, `DEEPSEEK_MODEL_SNAPSHOT=<exact version, for the run log>`, and the key as `DEEPSEEK_API_KEY` or `LLM_API_KEY`. Defaults: DeepSeek, `deepseek-flash` ([`src/agent/config.py`](../../src/agent/config.py)). Our checks were done on DeepSeek, so **after changing the model, run the model check before trusting the scores** (Task 4, step 5).
+- For an offline dry run with no key, set `AGENT_LLM_PROVIDER=mock`.
 
-## Task 1: Refresh the index with new filings (each quarter or year)
-Run each step from the repo root. Fill in one line of the [refresh log](templates/refresh_log.md) as you go.
+## Task 1: Refresh the 7-firm pilot (each quarter or year)
+This is the original six-bank pilot plus Citi. **For the 76-firm index that the dashboard shows as its headline, use Task 2.** Run each step from the repo root. Fill in one line of the [refresh log](templates/refresh_log.md) as you go.
 
 1. **Download the filings and find the AI passages** (public EDGAR, about 20 minutes, about 850 MB):
    ```bash
@@ -45,7 +48,7 @@ Run each step from the repo root. Fill in one line of the [refresh log](template
    python3 -m src.agent.run_batch --year <fiscal year>
    ```
    Every label is checked by the guardrail. Rows that fail (quote not in the filing, low confidence, invalid code) are written as N with `verify_status = needs_review` and are **not scored** until a person looks at them.
-3. **A person reviews the flagged rows and a spot-check sample.** Use the [review checklist](templates/human_review_checklist.md). On the project, 3–9% of passages needed review (200 of 2,353 on the 76-firm 10-K + 10-Q run). For the sector run, held rows are listed in `review_queue.csv`; fill `review_evidence`, `review_scenarios`, `reviewer` (and `review_note`), then apply the decisions:
+3. **A person reviews the flagged rows and a spot-check sample.** Use the [review checklist](templates/human_review_checklist.md). On the project, 3–9% of passages needed review (200 of 2,353 on the 76-firm 10-K + 10-Q run). For the sector run (Task 2), held rows are listed in `data/processed/sec/sp500_financials/review_queue.csv`; fill `review_evidence`, `review_scenarios`, `reviewer` (and `review_note`), then apply the decisions (the command uses the sector files by default):
    ```bash
    python3 -m src.index.apply_review
    ```
@@ -61,10 +64,13 @@ Run each step from the repo root. Fill in one line of the [refresh log](template
    ```
    The ranking should barely move when the weights change (on the project, ρ ≥ 0.94).
 
-## Task 2: Run the sector index (S&P 500 Financials) or add firms
+## Task 2: Refresh the sector index (S&P 500 Financials) each year, or add firms
 The pilot covers JPMorgan, Bank of America, Capital One, Wells Fargo, Schwab and Principal, with Citi as a benchmark. The sector version covers the 76 S&P 500 Financials firms (first run Nov 2026: 152 10-Ks for FY2024–25, 1,876 AI passages, about 32 minutes and $0.52–1.03 of model time; rerun with 10-Qs Nov 21: 606 filings, 2,353 passages, about 17 minutes to download, $0.02 extra thanks to the cache). Full report: [`docs/part6-agent/sp500_financials_run.md`](../../docs/part6-agent/sp500_financials_run.md).
-1. **Firm list** (free public list, dated; S&P's own file is licensed): `python3 -m src.edgar.make_firm_list`
-2. **10-Ks, AI passages and public float** (resumable; checks each float and applies the hand fixes in `public_float_corrections.csv`): `python3 -m src.edgar.download_sector --forms 10-K,10-Q` (team decision Nov 19, #157: keep the 10-Qs). A 10-Q counts in the fiscal year it belongs to: for a firm whose year ends Sep 30 (Visa, Franklin, Raymond James), the quarter to Dec 31, 2024 is FY2025; the year end comes from the firm's 10-Ks
+**When:** once a year, after the 10-Ks for the new fiscal year are filed (most by the end of March; the dashboard hides years that are still incomplete). **Time and cost:** about an hour and under $1. On a fresh copy of the repo the downloaded filings and the model's saved answers aren't there (they are gitignored), so every filing is downloaded and every passage labeled again; that's included in the hour and the dollar.
+
+1. **Firm list** (free public list, dated; S&P's own file is licensed): `python3 -m src.edgar.make_firm_list`. Rerunning it picks up firms that joined or left the S&P 500; keep the dated file with the run.
+2. **10-Ks, AI passages and public float** (resumable; checks each float and applies the hand fixes in `public_float_corrections.csv`): `python3 -m src.edgar.download_sector --forms 10-K,10-Q` (team decision Nov 19, #157: keep the 10-Qs). A 10-Q counts in the fiscal year it belongs to: for a firm whose year ends Sep 30 (Visa, Franklin, Raymond James), the quarter to Dec 31, 2024 is FY2025; the year end comes from the firm's 10-Ks.
+   **Which years:** the default is FY2024–FY2025. The fiscal years come from the years of `--start` and `--end`, so to add FY2026 and keep the earlier years, run `python3 -m src.edgar.download_sector --forms 10-K,10-Q --start 2024-01-01 --end 2026-12-31`. The output files are replaced on each run, so always include every year you want on the dashboard.
 3. **Label:**
    ```bash
    python3 -m src.agent.run_batch --passages data/interim/sec/sp500_financials/ai_passages.csv \
@@ -73,7 +79,7 @@ The pilot covers JPMorgan, Bank of America, Capital One, Wells Fargo, Schwab and
        --run-info-out data/processed/sec/sp500_financials/agent_run_info.json --workers 6
    ```
    If a reply is cut off, run the same command again: only the failed passages call the model.
-4. **Report + review queue:** `python3 -m src.index.sector_run_report` (rerunning it keeps reviews already filled in). Then review the held labels and apply them (Task 1, step 3).
+4. **Report + review queue:** `python3 -m src.index.sector_run_report`. Rerunning it keeps the reviews already filled in (matched by passage_id), so people only decide the new held labels (on Nov 21: 200 of 2,353). Then review them and apply the decisions with `python3 -m src.index.apply_review` (Task 1, step 3).
 5. **Index, equal- and float-weighted:**
    ```bash
    python3 -m src.index.sector_index --scores data/processed/sec/sp500_financials/agent_scores_reviewed.csv \
@@ -82,6 +88,7 @@ The pilot covers JPMorgan, Bank of America, Capital One, Wells Fargo, Schwab and
        --out data/processed/sec/sp500_financials/sector_index.csv \
        --out-firms data/processed/sec/sp500_financials/sector_index_firms.csv
    ```
+6. **Update the dashboard:** commit the changed files in `data/processed/sec/sp500_financials/` (and `data/interim/sec/sp500_financials/ai_passages.csv`) on a branch, open a pull request and merge it into `main`. The Streamlit app reads `agent_scores_reviewed.csv`, `sector_index.csv`, `sector_index_firms.csv` and `firms.csv` from that folder and redeploys by itself after the merge.
 - Save the dated firm list with every run, so a later reader knows which firms an index value covers.
 - Prompts were tuned on banks, so **check new firm types against people first** (labeling round 3: 10 passages per type, two people, same overclaim bar) before trusting their scores.
 - Public float: check any value under $1B or a jump outside ×0.4–×2.5 against the 10-K cover page (the run log flags them).
@@ -99,6 +106,13 @@ Do this after any prompt or codebook change, and at least once a year:
 2. Two or three people label it on their own with the [labeling cheat sheet](../../docs/part3-metrics/labeling_round_2/cheat_sheet.md).
 3. Compare: `python3 -m src.eval.irr` (agreement between people); add `--ai-labels data/processed/sec/agent_labels_v1.csv` to score the agent against the people's majority.
 4. Bars from the [evaluation plan](../../docs/part3-metrics/evaluation_plan.md): people agree on use vs. no use at κ ≥ 0.6; agent overclaims ≤ 5%. If people disagree on detail levels, meet and agree one label per passage (as the team did on Nov 7, 2026).
+5. **After changing the model or provider:** label the 80 passages the team agreed on with the new model and compare with the agreed labels (check 3). Use the same bar: overclaims ≤ 5%.
+   ```bash
+   python3 -m src.agent.run_batch --ids docs/part3-metrics/adjudication/consensus_labels.csv \
+       --labels-out data/processed/sec/agent_labels_model_check.csv --scores-out data/processed/sec/agent_scores_model_check.csv
+   python3 -m src.eval.check3_consensus --agent-labels data/processed/sec/agent_labels_model_check.csv --run-info \
+       --out-md model_check.md --out-csv model_check_differences.csv
+   ```
 
 ## Guardrails (what keeps it honest)
 | Rule | If it fails |

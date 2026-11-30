@@ -60,3 +60,22 @@ Open a CSV in a spreadsheet program if you want to sort, filter, or do your own 
 The dashboard does not update itself when new filings are published. A yearly refresh is a manual process: collect new SEC filings, run the labeling workflow, review passages that need attention, recalculate the scores, and update the data used by the dashboard.
 
 The [AI Adoption Index skill](../skills/ai-adoption-index/SKILL.md) contains the setup steps, commands, and checks for maintainers. It is a technical process, not a button in the dashboard. Follow the skill rather than editing score files by hand.
+
+### Who, when, and what it costs
+- **Who:** someone comfortable running Python commands, such as a research assistant. An AI coding assistant (for example Claude Code) can also follow the skill step by step. You don't need to run anything yourself to use the dashboard.
+- **When:** once a year, after the new fiscal year's 10-Ks are filed (most by the end of March).
+- **Time and cost:** about an hour of mostly unattended computer time and under $1 of AI model use. A person then reviews the passages the AI wasn't sure about: in 2026 that was 200 of 2,353 passages, a few hours of reading. Next year mostly the new passages need a person, because decisions already made are kept.
+
+### What the person running it needs
+- A copy of the GitHub repository and Python 3.10 or later.
+- **Their own AI model API key.** We don't hand over a key. The default model is DeepSeek, but any provider with an OpenAI-compatible API works by changing three settings in a private `.env` file (API address, model name, key); no code changes. If you switch models, run the model check in the skill (Task 4, step 5) first, because our accuracy checks were done on DeepSeek.
+- **An SEC User-Agent:** their own name and email, which SEC asks every automated download to include.
+
+### The steps, in short
+Task 2 of the skill has the exact commands:
+1. Update the firm list (the S&P 500 Financials members change over time).
+2. Download the 10-Ks and 10-Qs for every year you want on the dashboard, for example FY2024 to FY2026.
+3. Let the AI agent label the passages about AI.
+4. Review the passages the agent held back, and apply the decisions.
+5. Recalculate the sector index.
+6. Merge the updated files into the repository's `main` branch. The dashboard refreshes itself after the merge; nothing else needs to be deployed.
