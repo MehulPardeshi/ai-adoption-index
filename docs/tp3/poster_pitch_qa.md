@@ -1,6 +1,6 @@
 # Poster pitch + Q&A sheet (Dec 3 poster session)
 
-> **Status:** v0.2, Nov 30, after the Nov 29 meeting ([minutes](../../meetings/2026-11-29-internal.md)): every question now has an owner. **Before Tue Dec 1, 10 am:** read your rows below, fix anything wrong (PR or WhatsApp to Mehul), and practice the 60-second pitch out loud once. We go through it together at the run-through. Every number comes from main as of Nov 30.
+> **Status:** v0.3, Nov 30 (cost answer made exact after Shu's #222); v0.2 Nov 30, after the Nov 29 meeting ([minutes](../../meetings/2026-11-29-internal.md)): every question now has an owner. **Before Tue Dec 1, 10 am:** read your rows below, fix anything wrong (PR or WhatsApp to Mehul), and practice the 60-second pitch out loud once. We go through it together at the run-through. Every number comes from main as of Nov 30.
 
 **Poster headline (agreed Nov 29, option A):** "Financial firms talk about AI a lot; few say how they use it."
 
@@ -44,7 +44,7 @@ Panel owner = who takes the follow-up if it goes deep. Everyone should be able t
 | **How is this different from the research?** | Babina et al. (2024) measured firms' AI investment from job postings and résumés, which is licensed data, and linked it to growth. We measure disclosed use from free public filings, with an AI agent doing the reading that used to be manual. We also cite the Evident AI Index, which ranks banks' AI capability. | Logan |
 | **Why not earnings calls or job postings?** | Earnings-call transcripts are licensed (Bloomberg), so they can't feed a public index. We left them for future work, along with job postings. | Logan |
 | **Which firm types lead?** | FY2025 averages: exchanges and data 16.1, payments 14.2, asset managers and brokers 10.5, banks 6.9, insurers 3.5. 7 of 24 insurers score 0. | Yen-Chu |
-| **What does it cost to rerun? Can the client do it?** | About an hour and under $1 a year, plus a person reviewing the labels the agent was unsure about. The steps are in our skill file (SKILL.md), with a user guide for the dashboard. | Shu |
+| **What does it cost to rerun? Can the client do it?** | About an hour and under $1 a year (about 30–65 cents of AI model use per year of filings; $1–2 to relabel all three years from scratch), plus a person reviewing the labels the agent was unsure about. The steps are in our skill file (SKILL.md), with a user guide for the dashboard. | Shu |
 | **Can I use the dashboard myself?** | Yes: it's live at ai-adoption-index.streamlit.app (QR code on the poster). Pick a firm and year, see its score by business area, and download the data as CSV. A user guide explains every number. | Snehal |
 | **Can you show me around the dashboard?** | Sector Index tab (8.9 / 10.2 and the trend) → Company Scores (any of the 76 firms) → Scoring Method (how points work) → About the Data (limits). | Snehal |
 | **What's private or risky here?** | Only public SEC text goes to the model, and no transcript text is in the repo. Every score traces back to a quoted sentence. We designed it to avoid overclaiming about named companies. | Mehul |
