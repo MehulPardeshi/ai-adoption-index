@@ -51,10 +51,23 @@ So we built a repeatable, public-data measure of **disclosed AI use**: what each
 Full text: [evaluation_section.md](evaluation_section.md) (v0.4, with round 3). Short version: six checks, each with a bar set in advance; the one that matters most is **overclaims ≤ 5%**. The agent matched people on 81% of unseen passages with **0 overclaims**; scores reproduce exactly from a fresh copy; the guardrail stopped all 18 unsafe trick cases (2 got through without it); people decided all 200 held labels (on the first 195 they kept the agent's level 72% of the time).
 
 ## 5. Responsible AI · owner: Mehul ✅ (+ Logan: retention and attribution)
-Full text: [responsible_ai.md](responsible_ai.md) (v0.5). Short version: designed against overclaiming named companies; people check the AI at every scale; only public SEC text goes to the model; transcripts stay out; every score traces to a quoted sentence; no investment advice.
+- **Full text:** [responsible_ai.md](responsible_ai.md) (v0.5). Short version: designed against overclaiming named companies; people check the AI at every scale; only public SEC text goes to the model; transcripts stay out; every score traces to a quoted sentence; no investment advice.
+- **Data storage and retention:** Keep permitted raw documents in gitignored `data/raw/` on access-controlled team devices, not in GitHub. Retain permitted derived labels, scores and cited paraphrases in `data/processed/`; necessary SEC excerpts may remain in `data/interim/` with source links. The ethics memo proposes deleting raw copies within 30 days after final grading unless a documented reproducibility need and applicable permissions justify longer retention; this schedule remains subject to team adoption. Bloomberg copies follow the separate library-approved retention arrangement and remain in restricted CMU-only storage, with no public transcript text. The proposed deletion schedule applies to team-held copies, not data retained by the AI provider.
+
+- **Attribution and citation:** Record each source's company, document type, reporting period, filing/publication date, source URL, passage locator and retrieval date. Preserve source notices and clearly distinguish direct quotations from paraphrases. Cite the original filing alongside retained SEC excerpts so readers can trace the evidence. Educational use or a short quotation alone does not establish permission to reuse other material. See the [ethics memo, §§4–5](../part1-sourcing/ethics_memo.md#4-data-storage-and-retention).
 
 ## 6. Research foundation · owner: Logan (+ Shu: Dong lines)
-*(per Dr. Chung: paper link, abstract, 3–4 talking points.)* Babina, Fedyk, He & Hodson (2024), *Artificial intelligence, firm growth, and product innovation*, JFE 151, 103745, https://doi.org/10.1016/j.jfineco.2023.103745. Talking points: motivation · how their method relates to ours · how we build on it (licensed job-posting data → agentic reading of public filings) · what we add. Related: Dong, Doukas & Zhang (2026); the [Evident AI Index](https://evidentinsights.com/ai-index/). Starter text: [paper_discussion_plan.md](paper_discussion_plan.md).
+**Main paper**: Babina, T., Fedyk, A., He, A., & Hodson, J. (2024). Artificial intelligence, firm growth, and product innovation. Journal of Financial Economics, 151, 103745. [Paper and original abstract](https://doi.org/10.1016/j.jfineco.2023.103745)
+
+**Abstract summary**: The authors measure firm-level AI investment using employees' AI skills. AI-investing firms show greater growth in sales, employment and market value, with evidence pointing to product innovation as the main channel. Results remain robust with an instrumental-variable strategy based on university AI talent supply; growth is concentrated among initially larger firms (pp. 1–3).
+- **Motivation**: Their measurement problem also matters to our client: AI adoption is difficult to observe consistently across firms. We ask a narrower question—what financial firms disclose about their AI use—without estimating AI's effect on growth.
+- **Method versus ours**: Their primary measure is the share of AI-skilled employees in Cognism résumés. Burning Glass job postings identify AI-related skills and provide a secondary hiring-demand measure (pp. 5–7). Our inputs are public SEC 10-K/10-Q passages, classified as specific use, general use, plans, talk, or non-AI.
+- **How we build on it**: We carry the emphasis on measurable evidence into an agent-assisted filing workflow. This is a shift from workforce-data measurement to repeatable reading of disclosures, not a replication of their measure or a replacement for a purely manual method: their paper already uses algorithmic classification with manual validation.
+- **What we add:** Filing-linked quotes, deterministic checks, human evaluation and review of flagged labels make our disclosure scores auditable. Public inputs and saved labels allow rescoring without new model calls; fresh AI labeling can incur API charges. Quote checks establish textual support, not actual deployment. Our equal- and public-float-weighted views describe different perspectives on the sector; neither tests the paper's growth result.
+
+**Related work — [Evident AI Index](https://evidentinsights.com/ai-index/)**: The Evident AI Index assesses banks' AI maturity across Talent, Innovation, Leadership and Transparency using multiple public sources. Our narrower SEC-only measure tracks disclosed use, with human checks; the two rankings measure different constructs.
+
+**How we differ from Dong et al. (Shu):** Dong, Doukas & Zhang (2026, SSRN working paper) score each firm's AI engagement by counting about 500 AI terms in the full 10-K text, which shows how much a firm talks about AI but not whether it uses it. We read each AI passage with an agent that decides whether it describes the firm's own use, a plan or just risk talk, and must quote the sentence it relied on. On our six pilot firms, their count tracks talk (ρ 0.78) more than our use score (ρ 0.58), a direction rather than a finding with six firms, and it is why Capital One, with the most AI mentions and no specific use, would rank near the top on a word count.
 
 ## 7. What's next · owner: Mehul (starter) → team
 *(starter)*
@@ -71,13 +84,23 @@ Full text: [how_we_worked.md](how_we_worked.md). Every task was an issue with on
 Live dashboard · this repo (and the public final-product repo, #190) · user guide (`docs/user_guide.md`, #142) · skill folder for the yearly refresh (#135).
 
 ## 10. References · owner: Logan
-*(see #138)*
+1. Babina, T., Fedyk, A., He, A., & Hodson, J. (2024). Artificial intelligence, firm growth, and product innovation. *Journal of Financial Economics, 151*, Article 103745. [https://doi.org/10.1016/j.jfineco.2023.103745](https://doi.org/10.1016/j.jfineco.2023.103745).
+
+2. Dong, F., Doukas, J. A., & Zhang, R. (2026, January 9). *Artificial intelligence engagement, firm value, and risk transformation* [Working paper; not peer-reviewed]. SSRN. [https://doi.org/10.2139/ssrn.6051714](https://doi.org/10.2139/ssrn.6051714). Associated data: *AI intensity dataset* [Data set], [GitHub repository](https://github.com/FengDong-Elon/ai-intensity-dataset). Retrieved November 30, 2026.
+
+3. Evident Insights. (2026). *Evident AI Index | Banks* (2026 edition; including methodology). Retrieved November 30, 2026, from [https://evidentinsights.com/ai-index/](https://evidentinsights.com/ai-index/).
+
+4. U.S. Securities and Exchange Commission. (n.d.). *EDGAR* [Database of company filings, including Forms 10-K and 10-Q]. Retrieved November 30, 2026, from [https://www.sec.gov/edgar.shtml](https://www.sec.gov/edgar.shtml). Technical access reference: U.S. Securities and Exchange Commission. (2024, June 6). *EDGAR application programming interfaces (APIs)*. [API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces).
+
+5. DeepSeek. (n.d.). *DeepSeek API documentation* [API documentation; project model alias: `deepseek-flash`]. Retrieved November 30, 2026, from [https://api-docs.deepseek.com/](https://api-docs.deepseek.com/).
+
+6. Streamlit. (n.d.). *Streamlit documentation* [Software documentation]. Retrieved November 30, 2026, from [https://docs.streamlit.io/](https://docs.streamlit.io/).
 
 ## Authors · everyone: 2–3 lines + GitHub link
 - **Mehul Pardeshi** ([@MehulPardeshi](https://github.com/MehulPardeshi)): project manager and Responsible AI + evaluation lead. Ran the client relationship with Snehal, designed the six evaluation checks and the human-review step, and kept the board, minutes and decisions in the repo.
 - **Yen-Chu Chen** ([@teddy0-0y](https://github.com/teddy0-0y)): Master of Information Systems Management student at CMU Heinz College, with a background in cybersecurity and AI governance (EY, Calamos Investments). On this project she built the SEC filing dataset and the equal- and cap-weighted sector index.
 - **Logan(Jialong) Mai** ([@MaiJialong](https://github.com/MaiJialong)): Master of Artificial Intelligence Systems Management at CMU Heinz College, with a background in computer science and AI product management. On this project, he contributed to AI ethics through data sourcing, retention, and attribution policies, and supported safety evaluation through human labeling, adjudication, and reproducibility checks.
-- **Shu Pu** ([@seanpushu](https://github.com/seanpushu)): *(bio)*
+- **Shu Pu** ([@seanpushu](https://github.com/seanpushu)): M.S. in Artificial Intelligence Systems Management (AIM) student at CMU Heinz College, with a background in LLM engineering from internships at China Telecom AI Technology. On this project he built the AI agent (DeepSeek, 7 custom tools and the quote-checking guardrail), ran it on all 76 S&P 500 Financials firms' 10-Ks and 10-Qs, and wrote the yearly refresh routine.
 - **Snehal Paliwal** ([@snehalpaliwal](https://github.com/snehalpaliwal)): *(bio)*
 
 CMU Heinz College, 95-891 Introduction to AI, Fall 2026 (Team 5). Faculty advisor: Dr. Tingting (Rachel) Chung. Client: Julie Agnew, William & Mary.
