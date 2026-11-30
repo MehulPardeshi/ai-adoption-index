@@ -64,7 +64,7 @@ The [AI Adoption Index skill](../skills/ai-adoption-index/SKILL.md) contains the
 ### Who, when, and what it costs
 - **Who:** someone comfortable running Python commands, such as a research assistant. An AI coding assistant (for example Claude Code) can also follow the skill step by step. You don't need to run anything yourself to use the dashboard.
 - **When:** once a year, after the new fiscal year's 10-Ks are filed (most by the end of March).
-- **Time and cost:** about an hour of mostly unattended computer time and under $1 of AI model use. A person then reviews the passages the AI wasn't sure about: in 2026 that was 200 of 2,353 passages, a few hours of reading. Next year mostly the new passages need a person, because decisions already made are kept.
+- **Time and cost:** about an hour or more of mostly unattended computer time and about $1–2 of AI model use for three years of filings (less in the model's off-peak hours, and less when the previous run's saved answers are kept). A person then reviews the passages the AI wasn't sure about: in 2026 that was 200 of 2,353 passages, a few hours of reading. Next year mostly the new passages need a person, because decisions already made are kept.
 
 ### What the person running it needs
 - A copy of the GitHub repository and Python 3.10 or later.
