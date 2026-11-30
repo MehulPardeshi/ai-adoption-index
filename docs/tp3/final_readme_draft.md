@@ -1,6 +1,6 @@
 # Final README draft (TP3 project report, #166)
 
-> **Status:** skeleton v0.1, Mehul, Nov 24. Each section names its owner. **Rewrite your section in place by Sun Nov 29**; Mehul swaps this into `README.md` on Tue Dec 1 (the current README's setup and commands move to a "For developers" section at the end). Starter text marked *(starter)* is a placeholder for the owner to replace. Course list of what the README needs: concept visuals, narrow scope, project details, What's next, Responsible AI, references with ≥1 recent research paper, authors with GitHub links and bios.
+> **Status:** swapped into the root `README.md` on Nov 30 (Mehul). Edit `README.md` from now on; this file is kept only as the draft history.
 
 ---
 

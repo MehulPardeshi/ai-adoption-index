@@ -1,48 +1,121 @@
 # AI Adoption Index: Financial Services
 
-**A quarterly index of how financial services firms describe and use AI. It is built only from public, legally accessible sources (SEC 10-K/10-Q filings) and shown on an interactive dashboard.**
+**How much do large U.S. financial firms actually *use* AI, as opposed to just *talking* about it?** We read every 10-K and 10-Q of the 76 S&P 500 Financials firms with an AI agent, had people check its work, and turned it into a yearly index on a [live dashboard](https://ai-adoption-index.streamlit.app).
 
-> Public repo. Julie Agnew gave permission on Oct 1, 2026 to name her and the book chapter ([minutes](meetings/2026-10-01-client.md)). No transcript text, licensed material, Zoom links or private emails go in this repo.
+**Headline (FY2025):** sector AI Use Score **8.9** (equal-weighted) / **10.2** (market-cap-weighted), up from 6.4 / 6.6 in FY2024. 65 of 76 firms disclose some AI use or plans; 11 disclose none.
 
-- **Course:** 95-891 Introduction to AI, CMU Heinz College, Fall 2026, Section C. Team 5 / Project 5. TA: Hengkai Zheng.
-- **Client:** Julie Agnew, William & Mary. The dataset feeds a book chapter on **AI in retirement**, so retirement plan providers and recordkeepers are the primary sector.
-- **Central caveat:** *mentioning* AI in a filing is not the same as *using* AI. Current scores use human-agreed labels for 80 of 277 passages; the rest retain AI-draft labels.
+<!-- Snehal: concept visual here (pipeline diagram: filings → agent → human check → score → dashboard) -->
 
-## 👋 Start here (everyone)
-1. **What should I do?** See the pinned issue [#45 "Who does what"](https://github.com/MehulPardeshi/ai-adoption-index/issues/45) or [`memory/11-action-items.md`](memory/11-action-items.md). Each task is an issue on the [project board](https://github.com/users/MehulPardeshi/projects/1).
-2. **What happened lately?** Read the newest file in [`meetings/`](meetings/). Or ask your AI tool: *"Read memory/09 and 11, and tell me what changed on main since <date>."*
-3. **Using Claude Code, Cursor or Codex?** It reads [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) automatically. It turns on the team guardrails, keeps you off `main` and opens PRs for you. New to this? See [`ONBOARDING_FOR_NON_CODERS.md`](ONBOARDING_FOR_NON_CODERS.md).
-4. **Changing something?** Make a branch `<yourname>/<topic>`, then open a pull request. Never push to `main`. Details: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+## 1. The problem and our scope
+Our client, Julie Agnew (William & Mary; named with her permission), is writing a book chapter on AI in financial services and retirement. She needs to know which large financial firms **actually use AI** and where, not just which ones mention it. That's hard to see from the outside: press releases are marketing, and counting the word "AI" mostly counts risk warnings. In our first test run, only **1 in 8** AI passages in SEC filings described something the company actually does with AI.
 
-**🌐 Live dashboard:** https://ai-adoption-index.streamlit.app (redeploys automatically on every merge to `main`).
+So we built a repeatable, public-data measure of **disclosed AI use**: what each firm says, in its own SEC filings, that it does with AI, how specific it is, and in which part of the business.
 
-## Where we are (Nov 23, 2026)
-| Milestone | Status |
-|---|---|
-| TP1: project scope | ✅ submitted Oct 2 |
-| Categories (taxonomy) | ✅ frozen Oct 27 ([codebook](docs/part2-taxonomy/taxonomy.md)) |
-| Labels: 80 passages × 3 raters, agreed labels for the 58 disagreements | ✅ Nov 7 |
-| Agent (DeepSeek, 7 tools, guardrails) | ✅ runs end to end; round 2 scored against the agreed labels: 81% on unseen passages, 0 overclaims (#147); ✅ 76-firm S&P 500 Financials run with 10-Ks **and 10-Qs** (#168, #176): 606 filings, 2,353 passages, 200 held for a person (#170) |
-| All 6 evaluation checks | ✅ done ([evaluation plan](docs/part3-metrics/evaluation_plan.md)) |
-| Dashboard (Streamlit) | ✅ live at [ai-adoption-index.streamlit.app](https://ai-adoption-index.streamlit.app) (#30): 76-firm sector index and company scores, six-firm pilot in its own tab, scoring method, CSV downloads (#155, #156, #210); [user guide](docs/user_guide.md) (#202) |
-| Sector index (equal- and market-cap-weighted) | ✅ 76-firm S&P 500 Financials index (#187, #134): FY2025 **8.9 equal-weighted / 10.2 cap-weighted**, FY2024 6.4 / 6.6; all 200 held labels decided by people (#170, #205); files in `data/processed/sec/sp500_financials/sector_index*.csv`, [run report](docs/part6-agent/sp500_financials_run.md); ✅ round 3 on the new firm types (#169): 2 overclaims in 40 (5%, [results](docs/part3-metrics/labeling_round_3/results_round3.md)); six-firm pilot (#146): FY2025 11.2 / 8.0 |
-| Julie follow-up | ✅ Nov 10 ([minutes](meetings/2026-11-10-client.md)): broad headline agreed; 10-Q check done: team keeps the 10-Qs (Nov 19, #157; Julie approved Nov 23); data download ✅; ✅ method page on the dashboard (#156); proposed: handover Zoom with Julie Thu Dec 3, 10 am (#191, to confirm) |
-| **TP2: progress report** | ✅ submitted Fri Nov 13 ([PDF](docs/tp2/TP2_progress_report_Team5.pdf), [text](docs/tp2/progress_report.md)) |
-| **TP3: final presentation, paper discussion, SKILL.md, handover** | In-person poster prep + run-through Tue Dec 1, 10–11 am · **final Thu Dec 3** ([plan and split](docs/tp3/paper_discussion_plan.md); TP3 issues on the [board](https://github.com/users/MehulPardeshi/projects/1)) |
+- **Firms:** the **76 S&P 500 Financials**: banks, insurers, asset managers and brokers, payments and consumer finance, exchanges and data firms. We built and tested the method on 6 firms first (JPMorgan, Bank of America, Capital One, Wells Fargo, Schwab, Principal), with Citi as a benchmark, then scaled up.
+- **Source:** SEC **10-K and 10-Q** filings, FY2024–2025: **606 filings** (152 10-Ks, 454 10-Qs), **2,353 AI passages**. All free and public, so anyone can rerun and check it.
+- **Why 10-Qs too:** our scoring counts each business area once a year, so repeats across filings add nothing; but some firms put their most specific AI news only in a 10-Q (Citi's FY2025 score falls from 48 to 12 without them). The client approved this on Nov 23.
+- **What a score is, and isn't:** it measures what a firm *discloses* about its own AI use. It isn't a measure of all AI inside the firm (well-known tools such as Bank of America's Erica don't appear in any filing), and it isn't investment advice.
+- **Out of scope:** earnings-call transcripts (licensed through Bloomberg, so they can't feed a public index; team decision Nov 8, kept as future work), job postings, firms outside the S&P 500 Financials, and FY2026 (incomplete).
 
-**Current scores (FY2025, human-agreed labels):** Citi 53 (benchmark), Capital One 20, Principal 18, Wells Fargo 11, JPMorgan 6, Schwab 6, Bank of America 6. All 80 human-checked passages complete. Ranking is stable when weights change (ρ 0.95–1.00). Sector index FY2025: 11.2 equal-weighted, 8.0 cap-weighted. See [check 4](docs/part3-metrics/check4_results.md).
+## 2. How it works
+1. **Find (data):** for each firm, download every 10-K and 10-Q from SEC EDGAR for the period (SEC's public API, a declared User-Agent, no scraping of paid sites), then pull out every paragraph that mentions AI terms (artificial intelligence, machine learning, generative AI, LLM, chatbot and similar), with duplicates removed. Each passage keeps its company, filing, period and source link, so every score traces back to a sentence in a filing.
+2. **Label:** an AI agent (DeepSeek, 7 custom tools) labels each passage with one of 11 business areas and a level: specific use (D2), general use (D1), plans, risk talk, or not about AI. It must quote the filing word for word.
+3. **Guardrail:** labels under 0.70 confidence, or whose quote isn't found in the filing, go to a person (200 of 2,353).
+4. **Score:** each area counts once a year at its highest level; the firm's AI Use Score = points ÷ 33 × 100.
+5. **Index:** two yearly sector numbers from the same firm scores. **AI-EW** (equal-weighted) is the simple average: how a typical financial firm uses AI. **AI-CW** (cap-weighted) weights each firm by its **public float**, the market value held by outside investors that every 10-K reports on its cover page (as of the end of Q2). We take it from the same 10-K we score, so size and score come from the same year, through SEC's free XBRL API. A plausibility check flags any float under $1B or a year-over-year jump beyond ×0.4–×2.5; a hand-correction file fixes the rare filing error and is reapplied on every rerun (one so far: Ares Management's FY2025 cover page lists $0.33B, a typo; we use ×100 = $32.7B, marked as an estimate).
+6. **Dashboard:** Streamlit, with firm drill-down, the method, and CSV downloads.
 
-## Setup (5 minutes)
+## 3. Results
+<!-- Snehal: chart here (AI-EW and AI-CW, FY2024 → FY2025; or a bar of FY2025 scores by firm type) -->
+
+| Fiscal year | Firms | AI-EW (equal-weighted) | AI-CW (cap-weighted) |
+| --- | --- | --- | --- |
+| FY2024 | 76 | 6.4 | 6.6 |
+| **FY2025** | 76 | **8.9** | **10.2** |
+
+- **Disclosed AI use is rising, from a low base.** Both indexes rose from FY2024 to FY2025 (AI-EW +39%, AI-CW +55%). A score of 100 would mean specific, real use in all 11 areas; the typical firm describes real use in a few areas, mostly in general terms.
+- **Big firms aren't the leaders.** In FY2025 the cap-weighted index is higher only because **Visa** (45, 7.8% of total float) and **Mastercard** (27, 6.6%) score high and are large. The two largest firms, **Berkshire Hathaway** (0, 11.7%) and **JPMorgan** (3, 10.3%), describe little specific AI use in their filings.
+- **Highest FY2025 scores:** Citi 48, Robinhood 48, Visa 45, FactSet 45, Nasdaq 38, Interactive Brokers 36.
+- **By firm type (FY2025 average):** exchanges and data 16.1 · payments and consumer finance 14.2 · asset managers and brokers 10.5 · banks 6.9 · insurers 3.5. Insurers disclose the least: 7 of 24 score 0. Overall, 11 of 76 firms disclose no AI use or plans.
+- **Talk ≠ use:** on the pilot, the AI word count from Dong et al. tracks talk (ρ 0.78) more than use (ρ 0.58). Counting mentions would have ranked Capital One, the firm with the most AI mentions and no specific use, near the top.
+- **Data:** [`sector_index.csv`](data/processed/sec/sp500_financials/sector_index.csv) (one row per year) and [`sector_index_firms.csv`](data/processed/sec/sp500_financials/sector_index_firms.csv) (score, float and weight per firm), also downloadable on the dashboard.
+
+## 4. Evaluation
+Full text: [evaluation_section.md](docs/tp3/evaluation_section.md) . Short version: six checks, each with a bar set in advance; the one that matters most is **overclaims ≤ 5%**. The agent matched people on 81% of unseen passages with **0 overclaims**; scores reproduce exactly from a fresh copy; the guardrail stopped all 18 unsafe trick cases (2 got through without it); people decided all 200 held labels (on the first 195 they kept the agent's level 72% of the time).
+
+## 5. Responsible AI
+- **Full text:** [responsible_ai.md](docs/tp3/responsible_ai.md). Short version: designed against overclaiming named companies; people check the AI at every scale; only public SEC text goes to the model; transcripts stay out; every score traces to a quoted sentence; no investment advice.
+- **Data storage and retention:** Keep permitted raw documents in gitignored `data/raw/` on access-controlled team devices, not in GitHub. Retain permitted derived labels, scores and cited paraphrases in `data/processed/`; necessary SEC excerpts may remain in `data/interim/` with source links. The ethics memo proposes deleting raw copies within 30 days after final grading unless a documented reproducibility need and applicable permissions justify longer retention; this schedule remains subject to team adoption. Bloomberg copies follow the separate library-approved retention arrangement and remain in restricted CMU-only storage, with no public transcript text. The proposed deletion schedule applies to team-held copies, not data retained by the AI provider.
+
+- **Attribution and citation:** Record each source's company, document type, reporting period, filing/publication date, source URL, passage locator and retrieval date. Preserve source notices and clearly distinguish direct quotations from paraphrases. Cite the original filing alongside retained SEC excerpts so readers can trace the evidence. Educational use or a short quotation alone does not establish permission to reuse other material. See the [ethics memo, §§4–5](docs/part1-sourcing/ethics_memo.md#4-data-storage-and-retention).
+
+## 6. Research foundation
+**Main paper**: Babina, T., Fedyk, A., He, A., & Hodson, J. (2024). Artificial intelligence, firm growth, and product innovation. Journal of Financial Economics, 151, 103745. [Paper and original abstract](https://doi.org/10.1016/j.jfineco.2023.103745)
+
+**Abstract summary**: The authors measure firm-level AI investment using employees' AI skills. AI-investing firms show greater growth in sales, employment and market value, with evidence pointing to product innovation as the main channel. Results remain robust with an instrumental-variable strategy based on university AI talent supply; growth is concentrated among initially larger firms (pp. 1–3).
+- **Motivation**: Their measurement problem also matters to our client: AI adoption is difficult to observe consistently across firms. We ask a narrower question—what financial firms disclose about their AI use—without estimating AI's effect on growth.
+- **Method versus ours**: Their primary measure is the share of AI-skilled employees in Cognism résumés. Burning Glass job postings identify AI-related skills and provide a secondary hiring-demand measure (pp. 5–7). Our inputs are public SEC 10-K/10-Q passages, classified as specific use, general use, plans, talk, or non-AI.
+- **How we build on it**: We carry the emphasis on measurable evidence into an agent-assisted filing workflow. This is a shift from workforce-data measurement to repeatable reading of disclosures, not a replication of their measure or a replacement for a purely manual method: their paper already uses algorithmic classification with manual validation.
+- **What we add:** Filing-linked quotes, deterministic checks, human evaluation and review of flagged labels make our disclosure scores auditable. Public inputs and saved labels allow rescoring without new model calls; fresh AI labeling can incur API charges. Quote checks establish textual support, not actual deployment. Our equal- and public-float-weighted views describe different perspectives on the sector; neither tests the paper's growth result.
+
+**Related work — [Evident AI Index](https://evidentinsights.com/ai-index/)**: The Evident AI Index assesses banks' AI maturity across Talent, Innovation, Leadership and Transparency using multiple public sources. Our narrower SEC-only measure tracks disclosed use, with human checks; the two rankings measure different constructs.
+
+**How we differ from Dong et al.:** Dong, Doukas & Zhang (2026, SSRN working paper) score each firm's AI engagement by counting about 500 AI terms in the full 10-K text, which shows how much a firm talks about AI but not whether it uses it. We read each AI passage with an agent that decides whether it describes the firm's own use, a plan or just risk talk, and must quote the sentence it relied on. On our six pilot firms, their count tracks talk (ρ 0.78) more than our use score (ρ 0.58), a direction rather than a finding with six firms, and it is why Capital One, with the most AI mentions and no specific use, would rank near the top on a word count.
+
+## 7. What's next
+- Show AI in products sold to clients as its own figure. Today it counts as the firm's own use (team decision, Nov 24), which lifts payment firms, exchanges and brokers; Visa alone is 7.8% of FY2025 float.
+- Add retirement-plan recordkeepers outside the S&P 500 (the client's chapter focus) and FY2026 once complete.
+- Add earnings-call transcripts if a licence allows public use.
+- Grow the human answer key beyond 80 passages, especially for insurers and exchanges.
+- Yearly refresh with the [skill folder](skills/ai-adoption-index/SKILL.md) (about an hour, under $1).
+
+## 8. How we worked
+Full text: [how_we_worked.md](docs/tp3/how_we_worked.md). Every task was an issue with one owner and a date on a public board; over 150 reviewed pull requests from all five of us; every meeting and decision filed in the repo.
+
+## 9. Handoff
+- **Live dashboard:** [ai-adoption-index.streamlit.app](https://ai-adoption-index.streamlit.app): sector index, every firm's score by business area, the scoring method, and CSV downloads. How to read it: [user guide](docs/user_guide.md).
+- **Yearly refresh:** the [skill file](skills/ai-adoption-index/SKILL.md) walks a research assistant, or an AI coding assistant, through download → agent → human review → score → dashboard. About an hour and under $1 of model use per new year, plus a person reviewing the passages the agent wasn't sure about.
+- **Agent demo:** `python3 -m src.agent.demo --saved` replays one passage → label → score → index offline, with no API key.
+- **Code and data:** this repository; setup and commands are under [For developers](#for-developers).
+
+## 10. References
+1. Babina, T., Fedyk, A., He, A., & Hodson, J. (2024). Artificial intelligence, firm growth, and product innovation. *Journal of Financial Economics, 151*, Article 103745. [https://doi.org/10.1016/j.jfineco.2023.103745](https://doi.org/10.1016/j.jfineco.2023.103745).
+
+2. Dong, F., Doukas, J. A., & Zhang, R. (2026, January 9). *Artificial intelligence engagement, firm value, and risk transformation* [Working paper; not peer-reviewed]. SSRN. [https://doi.org/10.2139/ssrn.6051714](https://doi.org/10.2139/ssrn.6051714). Associated data: *AI intensity dataset* [Data set], [GitHub repository](https://github.com/FengDong-Elon/ai-intensity-dataset). Retrieved November 30, 2026.
+
+3. Evident Insights. (2026). *Evident AI Index | Banks* (2026 edition; including methodology). Retrieved November 30, 2026, from [https://evidentinsights.com/ai-index/](https://evidentinsights.com/ai-index/).
+
+4. U.S. Securities and Exchange Commission. (n.d.). *EDGAR* [Database of company filings, including Forms 10-K and 10-Q]. Retrieved November 30, 2026, from [https://www.sec.gov/edgar.shtml](https://www.sec.gov/edgar.shtml). Technical access reference: U.S. Securities and Exchange Commission. (2024, June 6). *EDGAR application programming interfaces (APIs)*. [API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces).
+
+5. DeepSeek. (n.d.). *DeepSeek API documentation* [API documentation; project model alias: `deepseek-flash`]. Retrieved November 30, 2026, from [https://api-docs.deepseek.com/](https://api-docs.deepseek.com/).
+
+6. Streamlit. (n.d.). *Streamlit documentation* [Software documentation]. Retrieved November 30, 2026, from [https://docs.streamlit.io/](https://docs.streamlit.io/).
+
+## Authors
+- **Mehul Pardeshi** ([@MehulPardeshi](https://github.com/MehulPardeshi)): project manager and Responsible AI + evaluation lead. Ran the client relationship with Snehal, designed the six evaluation checks and the human-review step, and kept the board, minutes and decisions in the repo.
+- **Yen-Chu Chen** ([@teddy0-0y](https://github.com/teddy0-0y)): Master of Information Systems Management student at CMU Heinz College, with a background in cybersecurity and AI governance (EY, Calamos Investments). On this project she built the SEC filing dataset and the equal- and cap-weighted sector index.
+- **Logan(Jialong) Mai** ([@MaiJialong](https://github.com/MaiJialong)): Master of Artificial Intelligence Systems Management at CMU Heinz College, with a background in computer science and AI product management. On this project, he contributed to AI ethics through data sourcing, retention, and attribution policies, and supported safety evaluation through human labeling, adjudication, and reproducibility checks.
+- **Shu Pu** ([@seanpushu](https://github.com/seanpushu)): M.S. in Artificial Intelligence Systems Management (AIM) student at CMU Heinz College, with a background in LLM engineering from internships at China Telecom AI Technology. On this project he built the AI agent (DeepSeek, 7 custom tools and the quote-checking guardrail), ran it on all 76 S&P 500 Financials firms' 10-Ks and 10-Qs, and wrote the yearly refresh routine.
+- **Snehal Paliwal** ([@snehalpaliwal](https://github.com/snehalpaliwal)): dashboard product manager and client communication. *(Snehal: bio to come.)*
+
+CMU Heinz College, 95-891 Introduction to AI, Fall 2026 (Team 5). Faculty advisor: Dr. Tingting (Rachel) Chung. Client: Julie Agnew, William & Mary.
+
+> Public repo. Julie Agnew gave permission on Oct 1, 2026 to name her and the book chapter. No transcript text, licensed material, Zoom links or private emails go in this repo.
+
+---
+
+## For developers
+### Setup (5 minutes)
 ```bash
 git clone https://github.com/MehulPardeshi/ai-adoption-index.git
 cd ai-adoption-index
 git config core.hooksPath .githooks          # team guardrails (stops commits/pushes to main and out-of-date branches)
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env                          # only needed for the agent: add DEEPSEEK_API_KEY (ask Shu)
+cp .env.example .env                          # only needed for the agent: add DEEPSEEK_API_KEY
 ```
 
-## Common commands (run from the repo root)
+### Common commands (run from the repo root)
 | I want to… | Command |
 |---|---|
 | Open the dashboard | `python3 -m streamlit run src/dashboard/app.py` |
@@ -65,7 +138,7 @@ The full refresh routine (download → agent → human review → score → dash
 
 The dashboard reads reviewed company scores from `data/processed/sec/sp500_financials/agent_scores_reviewed.csv` and `sector_index_firms.csv`, with the sector series from `data/processed/sec/sp500_financials/sector_index.csv`. The Six-Firm Pilot tab retains the earlier pilot data. The dashboard hides partial FY2026, keeps unavailable details distinct from zero, and does not provide passage-level evidence drill-down.
 
-## Where things live
+### Where things live
 | Folder | What's in it |
 |---|---|
 | [`memory/`](memory/) | Project memory for humans and AI tools. **Read [`09-decisions-log.md`](memory/09-decisions-log.md) first**, then `00`–`11`. |
@@ -85,21 +158,10 @@ The dashboard reads reviewed company scores from `data/processed/sec/sp500_finan
 | [`tests/`](tests/) | Offline tests (no API key needed) |
 | [`team/`](team/) | One profile per teammate |
 
-## Team and roles
-| Member | Role | GitHub |
-|---|---|---|
-| Mehul Pardeshi | Project Manager + Responsible AI + Evaluation lead | @MehulPardeshi |
-| Yen-Chu Chen | Dataset Builder (SEC data, sector index) | @teddy0-0y |
-| Logan Mai | Market & User Researcher (ethics memo, research paper) | @MaiJialong |
-| Shu Pu | AI Engineer / Solution Architect (agent) | @seanpushu |
-| Snehal Paliwal | Dashboard Product Manager + client communication | @snehalpaliwal |
+### Working on this repo (team)
+1. **What should I do?** See the pinned issue [#45 "Who does what"](https://github.com/MehulPardeshi/ai-adoption-index/issues/45) or [`memory/11-action-items.md`](memory/11-action-items.md). Each task is an issue on the [project board](https://github.com/users/MehulPardeshi/projects/1).
+2. **What happened lately?** Read the newest file in [`meetings/`](meetings/). Or ask your AI tool: *"Read memory/09 and 11, and tell me what changed on main since <date>."*
+3. **Using Claude Code, Cursor or Codex?** It reads [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) automatically. It turns on the team guardrails, keeps you off `main` and opens PRs for you. New to this? See [`ONBOARDING_FOR_NON_CODERS.md`](ONBOARDING_FOR_NON_CODERS.md).
+4. **Changing something?** Make a branch `<yourname>/<topic>`, then open a pull request. Never push to `main`. Details: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-Roles confirmed Oct 1 ([`memory/01-team-and-roles.md`](memory/01-team-and-roles.md)).
-
-## How we track work
-- **Issues + [project board](https://github.com/users/MehulPardeshi/projects/1)**, grouped by milestone: "Sprint: Oct 18–Nov 13 (TP2)" and "TP3: Nov 14–Dec 3 (final)".
-- **Shared spreadsheet:** owners and deadlines (source of truth, per the team contract). See [`docs/TASK_TRACKER.md`](docs/TASK_TRACKER.md).
-
-## Grading
-- **Client brief:** sourcing/ethics memo 10% · taxonomy + rater agreement 20% · metrics write-up 20% · backfilled dataset 20% · dashboard 20% · final presentation 10%.
-- **Course:** TP1 (Oct 2), TP2 (Nov 13), final presentation (Dec 3), with agentic-AI technical requirements. See [`memory/08-deliverables-and-rubric.md`](memory/08-deliverables-and-rubric.md).
+**🌐 Live dashboard:** https://ai-adoption-index.streamlit.app (redeploys automatically on every merge to `main`).

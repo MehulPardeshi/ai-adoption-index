@@ -64,3 +64,17 @@ Snehal is following up with Julie (she hasn't answered the invite yet). Proposed
 | 15–20 | Agent demo: one passage → label → score | Shu |
 | 20–25 | How far to trust the scores; Responsible AI | Mehul |
 | 25–30 | Handover: live link, public repo, user guide, SKILL.md for the yearly refresh; her questions | Mehul (Shu on the refresh) |
+
+### Mehul's talking points for Julie's Zoom (minutes 20–30)
+**20–25: how far to trust the scores**
+- A score shows what a firm *discloses* in its SEC filings, not verified adoption. A 0 means "says nothing specific", not "uses no AI".
+- How we checked the agent: on 48 passages it had never seen it matched people's agreed labels 81% of the time with **0 overclaims**; on the new firm types, 2 overclaims in 40 (5%), at our preset limit. People decided all 200 labels the agent was unsure about.
+- Every score traces to a quoted sentence and a link to the filing (in the labels CSV), so any number in her chapter can be checked.
+- Only public SEC text goes to the model; earnings calls are left out because they're licensed.
+- AI in products sold to clients counts as the firm's own use, which lifts payments, exchanges and brokers. Read those scores with that in mind.
+- Safe to cite: the sector trend (6.4 → 8.9) and the firm-type pattern. Treat small gaps between single firms with care.
+
+**25–30: handover (Shu takes the refresh steps)**
+- What she gets: the live dashboard, the public repo, the user guide and the skill file (SKILL.md).
+- Yearly refresh: after the 10-Ks are filed (by the end of March), a research assistant or an AI coding assistant follows SKILL.md. About an hour and under $1, plus a person reviewing the passages the agent was unsure about (200 this year).
+- Questions for her: who would run the refresh next year? Does she want the dashboard moved to her own account? Which charts or firm examples does the chapter need from us before the term ends?

@@ -20,7 +20,7 @@
 *Visual idea:* "with vs. without guardrail" bar (0 vs. 2).
 
 ## How we worked
-One owner and a date for every task on a public board · 127 reviewed pull requests from all five of us · every meeting and decision filed in the repo · AI helped manage the project; people made every decision and every human label.
+One owner and a date for every task on a public board · over 150 reviewed pull requests from all five of us · every meeting and decision filed in the repo · AI helped manage the project; people made every decision and every human label.
 
 ## What's next
 Retirement recordkeepers outside the S&P 500 · products sold to clients: count or not? · FY2026 · bigger human answer key · yearly refresh in about an hour for under $1.
