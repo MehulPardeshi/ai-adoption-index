@@ -497,3 +497,14 @@ Source: team group chat, as recorded by Shu in PR #176 (Yen-Chu proposed, Shu co
 - **Decided by:** Mehul (PM; evaluation process is his call).
 - **Supersedes:** —
 - **Follow-ups:** Yen-Chu (#134, #156 note), Snehal (Dr. Chung's GitHub username), Shu (#190 file list), Mehul (#190 repo Dec 2).
+
+### 2026-11-29 (team meeting) — Poster plan and Dec 3 logistics
+- **Poster layout:** Snehal's draft deck ("Poster Layout + Content", team Drive) is the layout. One owner per panel: Yen-Chu (Data and Scope, How the Scoring Works), Shu (Agent Workflow), Mehul (Responsible AI), Logan (Research), Snehal (overall design). `UNCLEAR:` owners for Evaluation, Results, Interpretation and the QR code.
+- **Headline:** option A, "Financial firms talk about AI a lot; few say how they use it." (majority; a better line can still be proposed by Mon Nov 30).
+- **Format and printing:** a tri-fold board (3 ft tall; middle 2 ft, sides 12 in each) built from letter-size color printouts. Everyone prints their own part on Tue Dec 1 morning.
+- **Deadlines:** panel drafts in the deck by Mon Nov 30, 7 pm; final text and a number check against the locked list Monday night.
+- **Dec 3:** all five at the poster, each able to explain any panel. Shu demos the agent on his laptop and Snehal the dashboard, both live with a recorded copy on YouTube; everyone brings a laptop.
+- **Tue Dec 1, 10 am:** Hamburg Hall rotunda → print → assemble → run-through (bring ID and laptop). Mehul updates the pitch + Q&A sheet first and assigns the questions.
+- **Public repo:** Mehul creates it by Wed Dec 2 and adds Dr. Chung as a contributor. The file list itself wasn't discussed (Shu's proposal is on #190).
+- **Decided by:** the team (all five present). [Minutes](../meetings/2026-11-29-internal.md)
+- **Supersedes:** the panel list suggested in the capture form (2a).
