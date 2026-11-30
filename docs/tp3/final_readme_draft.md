@@ -71,7 +71,17 @@ Full text: [how_we_worked.md](how_we_worked.md). Every task was an issue with on
 Live dashboard · this repo (and the public final-product repo, #190) · user guide (`docs/user_guide.md`, #142) · skill folder for the yearly refresh (#135).
 
 ## 10. References · owner: Logan
-*(see #138)*
+1. Babina, T., Fedyk, A., He, A., & Hodson, J. (2024). Artificial intelligence, firm growth, and product innovation. *Journal of Financial Economics, 151*, Article 103745. [https://doi.org/10.1016/j.jfineco.2023.103745](https://doi.org/10.1016/j.jfineco.2023.103745).
+
+2. Dong, F., Doukas, J. A., & Zhang, R. (2026, January 9). *Artificial intelligence engagement, firm value, and risk transformation* [Working paper; not peer-reviewed]. SSRN. [https://doi.org/10.2139/ssrn.6051714](https://doi.org/10.2139/ssrn.6051714). Associated data: *AI intensity dataset* [Data set], [GitHub repository](https://github.com/FengDong-Elon/ai-intensity-dataset). Retrieved November 30, 2026.
+
+3. Evident Insights. (2026). *Evident AI Index | Banks* (2026 edition; including methodology). Retrieved November 30, 2026, from [https://evidentinsights.com/ai-index/](https://evidentinsights.com/ai-index/).
+
+4. U.S. Securities and Exchange Commission. (n.d.). *EDGAR* [Database of company filings, including Forms 10-K and 10-Q]. Retrieved November 30, 2026, from [https://www.sec.gov/edgar.shtml](https://www.sec.gov/edgar.shtml). Technical access reference: U.S. Securities and Exchange Commission. (2024, June 6). *EDGAR application programming interfaces (APIs)*. [API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces).
+
+5. DeepSeek. (n.d.). *DeepSeek API documentation* [API documentation; project model alias: `deepseek-flash`]. Retrieved November 30, 2026, from [https://api-docs.deepseek.com/](https://api-docs.deepseek.com/).
+
+6. Streamlit. (n.d.). *Streamlit documentation* [Software documentation]. Retrieved November 30, 2026, from [https://docs.streamlit.io/](https://docs.streamlit.io/).
 
 ## Authors · everyone: 2–3 lines + GitHub link
 - **Mehul Pardeshi** ([@MehulPardeshi](https://github.com/MehulPardeshi)): project manager and Responsible AI + evaluation lead. Ran the client relationship with Snehal, designed the six evaluation checks and the human-review step, and kept the board, minutes and decisions in the repo.
