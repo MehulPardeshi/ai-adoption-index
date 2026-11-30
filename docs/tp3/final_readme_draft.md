@@ -76,7 +76,7 @@ Live dashboard · this repo (and the public final-product repo, #190) · user gu
 ## Authors · everyone: 2–3 lines + GitHub link
 - **Mehul Pardeshi** ([@MehulPardeshi](https://github.com/MehulPardeshi)): project manager and Responsible AI + evaluation lead. Ran the client relationship with Snehal, designed the six evaluation checks and the human-review step, and kept the board, minutes and decisions in the repo.
 - **Yen-Chu Chen** ([@teddy0-0y](https://github.com/teddy0-0y)): Master of Information Systems Management student at CMU Heinz College, with a background in cybersecurity and AI governance (EY, Calamos Investments). On this project she built the SEC filing dataset and the equal- and cap-weighted sector index.
-- **Logan Mai** ([@MaiJialong](https://github.com/MaiJialong)): *(bio)*
+- **Logan(Jialong) Mai** ([@MaiJialong](https://github.com/MaiJialong)): Master of Artificial Intelligence Systems Management at CMU Heinz College, with a background in computer science and AI product management. On this project, he contributed to AI ethics through data sourcing, retention, and attribution policies, and supported safety evaluation through human labeling, adjudication, and reproducibility checks.
 - **Shu Pu** ([@seanpushu](https://github.com/seanpushu)): *(bio)*
 - **Snehal Paliwal** ([@snehalpaliwal](https://github.com/snehalpaliwal)): *(bio)*
 
