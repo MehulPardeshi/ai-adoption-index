@@ -5,7 +5,7 @@ description: Refresh, run or extend the AI Adoption Index for financial-services
 
 # AI Adoption Index skill
 
-> **Status: DRAFT v0.4 (Mehul, Nov 21; Shu's review Nov 29: commands checked against the code, SEC User-Agent and model settings in Setup, yearly refresh steps for the 76-firm index, model-change check).** TP3 course requirement 4: a skill folder the client (or her research assistants) can use to keep the index running after the project ends. Everything here points at code that already exists in this repo. Items not built yet are marked **(planned)**.
+> **Status: v1.0 (final, Nov 30).** Drafted by Mehul (Nov 19–21); reviewed by Shu (Nov 29: commands checked against the code, SEC User-Agent and model settings in Setup, yearly refresh steps for the 76-firm index, model-change check). TP3 course requirement 4: a skill folder the client (or her research assistants) can use to keep the index running after the project ends. Everything here points at code that already exists in this repo. Items not built yet are marked **(planned)**.
 
 ## What this skill does
 The index reads every paragraph in a firm's SEC filings that mentions AI and asks two questions:

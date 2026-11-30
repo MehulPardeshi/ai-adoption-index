@@ -1,6 +1,20 @@
 # Poster pitch + Q&A sheet (Dec 3 poster session)
 
-> **Status:** draft v0.1, Nov 29, for the team to review at tonight's meeting (capture form item 3b and 3d). Change anything; final version by Tue Dec 1 so we can practice it in the run-through. Every number here comes from main as of Nov 29.
+> **Status:** v0.2, Nov 30, after the Nov 29 meeting ([minutes](../../meetings/2026-11-29-internal.md)): every question now has an owner. **Before Tue Dec 1, 10 am:** read your rows below, fix anything wrong (PR or WhatsApp to Mehul), and practice the 60-second pitch out loud once. We go through it together at the run-through. Every number comes from main as of Nov 30.
+
+**Poster headline (agreed Nov 29, option A):** "Financial firms talk about AI a lot; few say how they use it."
+
+## Who answers what (Dec 3)
+Everyone gives the short answers; the owner takes the follow-up if a visitor digs deeper.
+
+| Person | Poster panel | Your questions below |
+|---|---|---|
+| **Yen-Chu** | Data and Scope · How the Scoring Works | Why 10-Qs too · Cap- vs equal-weighted · Berkshire scores 0 · Which firm types lead |
+| **Shu** | Agent Workflow (+ live agent demo) | What the agent does · Cost to rerun |
+| **Logan** | Research (question + paper connection) | Difference from the research · Why not earnings calls or job postings |
+| **Snehal** | Overall design (+ live dashboard) | Can I use the dashboard myself · Dashboard tour |
+| **Mehul** | Responsible AI · Evaluation | Is the AI right · Why not count mentions · Client-product AI · What's private or risky |
+| **Anyone** | Results · Interpretation | What would you do next |
 
 ## The 60-second pitch (anyone can give it)
 
@@ -18,10 +32,10 @@
 
 Panel owner = who takes the follow-up if it goes deep. Everyone should be able to give the short answer.
 
-| Question | Short answer | Panel owner |
+| Question | Short answer | Owner |
 |---|---|---|
 | **How do you know the AI is right?** | We checked it against labels people agreed on. On 48 passages it had never seen, it matched 81% exactly and never claimed use that wasn't there. On new firm types (insurers, exchanges, payments, asset managers), it overclaimed 2 times in 40 (5%), which meets our bar. Anything it's unsure about goes to a person. On this run that was 200 labels, and people decided all 200. | Mehul |
-| **Why not just count how often firms say "AI"?** | Counting mentions mostly counts risk warnings. On our pilot, a word count tracked talk much more than use. Capital One had the most AI mentions and no specific use. | Mehul / Logan |
+| **Why not just count how often firms say "AI"?** | Counting mentions mostly counts risk warnings. On our pilot, a word count tracked talk much more than use. Capital One had the most AI mentions and no specific use. | Mehul |
 | **What does the agent actually do?** | It labels each passage with one of 11 business areas and a level: specific use, general use, a plan, risk talk, or not about AI. It must quote the exact sentence, and 7 tools check that the quote is in the filing and the company is right. Low-confidence or unverified labels go to a person. | Shu |
 | **Why read 10-Qs too, not just 10-Ks?** | Some firms put their most specific AI news only in a quarterly report. Citi's FY2025 score falls from 48 to 12 without its 10-Qs. Repeats add no points: each business area counts once a year. Julie approved this. | Yen-Chu |
 | **Why is the cap-weighted score higher than the equal-weighted one?** | Visa (score 45) and Mastercard (27) are large and score high. The two largest firms, Berkshire (0) and JPMorgan (3), describe little specific AI use in their filings. | Yen-Chu |
@@ -30,9 +44,23 @@ Panel owner = who takes the follow-up if it goes deep. Everyone should be able t
 | **How is this different from the research?** | Babina et al. (2024) measured firms' AI investment from job postings and résumés, which is licensed data, and linked it to growth. We measure disclosed use from free public filings, with an AI agent doing the reading that used to be manual. We also cite the Evident AI Index, which ranks banks' AI capability. | Logan |
 | **Why not earnings calls or job postings?** | Earnings-call transcripts are licensed (Bloomberg), so they can't feed a public index. We left them for future work, along with job postings. | Logan |
 | **Which firm types lead?** | FY2025 averages: exchanges and data 16.1, payments 14.2, asset managers and brokers 10.5, banks 6.9, insurers 3.5. 7 of 24 insurers score 0. | Yen-Chu |
-| **What does it cost to rerun? Can the client do it?** | About an hour and under $1 a year. The steps are in our skill file (SKILL.md), with a user guide for the dashboard. | Shu / Snehal |
+| **What does it cost to rerun? Can the client do it?** | About an hour and under $1 a year, plus a person reviewing the labels the agent was unsure about. The steps are in our skill file (SKILL.md), with a user guide for the dashboard. | Shu |
+| **Can I use the dashboard myself?** | Yes: it's live at ai-adoption-index.streamlit.app (QR code on the poster). Pick a firm and year, see its score by business area, and download the data as CSV. A user guide explains every number. | Snehal |
+| **Can you show me around the dashboard?** | Sector Index tab (8.9 / 10.2 and the trend) → Company Scores (any of the 76 firms) → Scoring Method (how points work) → About the Data (limits). | Snehal |
 | **What's private or risky here?** | Only public SEC text goes to the model, and no transcript text is in the repo. Every score traces back to a quoted sentence. We designed it to avoid overclaiming about named companies. | Mehul |
 | **What would you do next?** | Show client-product AI as its own number, add retirement recordkeepers outside the S&P 500 (Julie's chapter focus), add FY2026 when complete, and grow the human answer key. | Anyone |
 
 ## Numbers to remember (only these)
 76 firms · 606 filings · 2,353 AI passages · FY2025 **8.9** equal-weighted / **10.2** cap-weighted (FY2024 6.4 / 6.6) · ~1 in 8 AI passages = real use · 81% match, 0 overclaims on unseen passages · 2 overclaims in 40 (5%) on new firm types · 200 of 200 held labels decided by people · 65 of 76 firms disclose some use or plans.
+
+## Julie's handover Zoom (Thu Dec 3, 10 am, if she confirms; recorded)
+Snehal is following up with Julie (she hasn't answered the invite yet). Proposed split, about 30 minutes:
+
+| Minutes | What | Who |
+|---|---|---|
+| 0–3 | Welcome, what she's getting today | Snehal |
+| 3–10 | Poster walk-through: question, method, results | Snehal (Yen-Chu on data and the index) |
+| 10–15 | Live dashboard tour | Snehal |
+| 15–20 | Agent demo: one passage → label → score | Shu |
+| 20–25 | How far to trust the scores; Responsible AI | Mehul |
+| 25–30 | Handover: live link, public repo, user guide, SKILL.md for the yearly refresh; her questions | Mehul (Shu on the refresh) |
