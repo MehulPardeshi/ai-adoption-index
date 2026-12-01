@@ -14,7 +14,7 @@ IN=(
   src tests skills requirements.txt .streamlit .env.example .gitignore
   .github/workflows/pr-checks.yml
   data/processed data/interim
-  README.md docs/user_guide.md
+  README.md docs/user_guide.md docs/img
   docs/tp3/responsible_ai.md docs/tp3/evaluation_section.md docs/tp3/how_we_worked.md docs/tp3/poster_pitch_qa.md
   docs/part6-agent
   docs/part2-taxonomy/taxonomy.md
