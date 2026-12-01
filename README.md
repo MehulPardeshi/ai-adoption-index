@@ -4,7 +4,17 @@
 
 **Headline (FY2025):** sector AI Use Score **8.9** (equal-weighted) / **10.2** (market-cap-weighted), up from 6.4 / 6.6 in FY2024. 65 of 76 firms disclose some AI use or plans; 11 disclose none.
 
-<!-- Snehal: concept visual here (pipeline diagram: filings → agent → human check → score → dashboard) -->
+```mermaid
+flowchart LR
+  A[SEC 10-K and 10-Q filings<br/>76 firms, FY2024–25] --> B[Extract AI passages<br/>2,353]
+  B --> C[AI agent labels each passage<br/>level + business area + quote]
+  C --> D{Guardrails:<br/>quote found? confident?}
+  D -- yes --> F[Score each firm<br/>points ÷ 33 × 100]
+  D -- no --> E[A person decides<br/>200 of 2,353]
+  E --> F
+  F --> G[Sector index<br/>equal- and cap-weighted]
+  G --> H[Live dashboard]
+```
 
 ## 1. The problem and our scope
 Our client, Julie Agnew (William & Mary; named with her permission), is writing a book chapter on AI in financial services and retirement. She needs to know which large financial firms **actually use AI** and where, not just which ones mention it. That's hard to see from the outside: press releases are marketing, and counting the word "AI" mostly counts risk warnings. In our first test run, only **1 in 8** AI passages in SEC filings described something the company actually does with AI.
@@ -26,7 +36,7 @@ So we built a repeatable, public-data measure of **disclosed AI use**: what each
 6. **Dashboard:** Streamlit, with firm drill-down, the method, and CSV downloads.
 
 ## 3. Results
-<!-- Snehal: chart here (AI-EW and AI-CW, FY2024 → FY2025; or a bar of FY2025 scores by firm type) -->
+![Sector AI Use Score FY2024 vs FY2025, and FY2025 average by firm type](docs/img/sector_index_fy2024_fy2025.png)
 
 | Fiscal year | Firms | AI-EW (equal-weighted) | AI-CW (cap-weighted) |
 | --- | --- | --- | --- |
@@ -97,6 +107,8 @@ Full text: [how_we_worked.md](docs/tp3/how_we_worked.md). Every task was an issu
 - **Logan(Jialong) Mai** ([@MaiJialong](https://github.com/MaiJialong)): Master of Artificial Intelligence Systems Management at CMU Heinz College, with a background in computer science and AI product management. On this project, he contributed to AI ethics through data sourcing, retention, and attribution policies, and supported safety evaluation through human labeling, adjudication, and reproducibility checks.
 - **Shu Pu** ([@seanpushu](https://github.com/seanpushu)): M.S. in Artificial Intelligence Systems Management (AIM) student at CMU Heinz College, with a background in LLM engineering from internships at China Telecom AI Technology. On this project he built the AI agent (DeepSeek, 7 custom tools and the quote-checking guardrail), ran it on all 76 S&P 500 Financials firms' 10-Ks and 10-Qs, and wrote the yearly refresh routine.
 - **Snehal Paliwal** ([@snehalpaliwal](https://github.com/snehalpaliwal)): dashboard product manager and client communication. *(Snehal: bio to come.)*
+
+**Use of generative AI.** DeepSeek's model labels the filing passages inside our agent (that is the product). The team also used AI coding assistants (Claude Code, Cursor, Codex) to write and review code, draft documents, and file meeting notes and board updates. People reviewed every change through a pull request, made every decision, and produced every human label; no rater labels were written by AI.
 
 CMU Heinz College, 95-891 Introduction to AI, Fall 2026 (Team 5). Faculty advisor: Dr. Tingting (Rachel) Chung. Client: Julie Agnew, William & Mary.
 
