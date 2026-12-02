@@ -20,6 +20,7 @@ class DashboardAppTests(unittest.TestCase):
             [
                 "Sector Index",
                 "Company Scores",
+                "Agent Demo",
                 "Six-Firm Pilot",
                 "Scoring Method",
                 "About the Data",

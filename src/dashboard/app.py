@@ -11,6 +11,7 @@ import streamlit as st
 # Streamlit Cloud runs this file directly; put the repo root on the path so `src.` imports work.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from src.dashboard import agent_tab
 from src.dashboard.score_data import (
     SCORE_METRIC_HELP,
     SectorYearIndex,
@@ -249,9 +250,12 @@ try:
 except (OSError, ValueError, csv.Error) as exc:
     pilot_sector_index_error = str(exc)
 
-sector_tab, company_tab, pilot_tab, scoring_tab, about_tab = st.tabs(
-    ["Sector Index", "Company Scores", "Six-Firm Pilot", "Scoring Method", "About the Data"]
+sector_tab, company_tab, agent_demo_tab, pilot_tab, scoring_tab, about_tab = st.tabs(
+    ["Sector Index", "Company Scores", "Agent Demo", "Six-Firm Pilot", "Scoring Method", "About the Data"]
 )
+
+with agent_demo_tab:
+    agent_tab.render()
 
 with sector_tab:
     st.subheader("S&P 500 Financials Index")
@@ -645,7 +649,8 @@ with about_tab:
         "- FY2026 is partial and is hidden from the score views. Missing firm-years remain "
         "unavailable rather than being filled with zero.\n"
         "- Scenario codes and names follow the frozen taxonomy. The score files do not contain "
-        "evidence IDs or citations, so the dashboard does not provide passage-level drill-down.\n"
+        "evidence IDs or citations, so the dashboard does not provide passage-level drill-down "
+        "(the Agent Demo tab shows three example passages).\n"
         "- A score of zero means no scored use was found in the available disclosures; it does "
         "not establish that a firm does not use AI. The 76-firm index covers the selected "
         "S&P 500 Financials sample, not every financial-services firm."

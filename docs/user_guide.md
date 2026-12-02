@@ -4,10 +4,11 @@ Open the [AI Adoption Index dashboard](https://ai-adoption-index.streamlit.app) 
 
 ## Choose a view
 
-The dashboard has five tabs:
+The dashboard has six tabs:
 
 - **Sector Index** shows equal-weighted and market-cap-weighted AI Use Scores for the selected 76 S&P 500 Financials firms. FY2025 is 8.9 / 10.2; FY2024 is 6.4 / 6.6. This selected financial-services sample is not the whole sector.
 - **Company Scores** shows every firm's annual score for FY2024 and FY2025, including scenario categories and additional metrics when detailed reviewed scores are available.
+- **Agent Demo** replays the AI agent step by step: how it planned a question, and how one filing passage becomes a score. The model's choices are recorded; the guardrail and the other tools run live. No login or key is needed.
 - **Six-Firm Pilot** keeps the earlier proof-of-concept index for JPMorgan Chase, Bank of America, Capital One, Wells Fargo, Charles Schwab, and Principal Financial Group. Citigroup appears in the pilot company scores as a benchmark, but is excluded from its index.
 - **Scoring Method** explains the evidence labels and score calculations.
 - **About the Data** describes the sources, review process, and limits.

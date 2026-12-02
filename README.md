@@ -2,6 +2,8 @@
 
 **How much do large U.S. financial firms actually *use* AI, as opposed to just *talking* about it?** We read every 10-K and 10-Q of the 76 S&P 500 Financials firms with an AI agent, had people check its work, and turned it into a yearly index on a [live dashboard](https://ai-adoption-index.streamlit.app).
 
+**Quick links:** [live dashboard + Agent Demo tab](https://ai-adoption-index.streamlit.app) · [demo code](src/agent/demo.py) · [agent demo video](docs/part6-agent/agent_demo.mp4) · [project board](https://github.com/users/MehulPardeshi/projects/1) · [where each course requirement is met](#technical-requirements)
+
 **Headline (FY2025):** sector AI Use Score **8.9** (equal-weighted) / **10.2** (market-cap-weighted), up from 6.4 / 6.6 in FY2024. 65 of 76 firms disclose some AI use or plans; 11 disclose none.
 
 ```mermaid
@@ -33,7 +35,19 @@ So we built a repeatable, public-data measure of **disclosed AI use**: what each
 3. **Guardrail:** labels under 0.70 confidence, or whose quote isn't found in the filing, go to a person (200 of 2,353).
 4. **Score:** each area counts once a year at its highest level; the firm's AI Use Score = points ÷ 33 × 100.
 5. **Index:** two yearly sector numbers from the same firm scores. **AI-EW** (equal-weighted) is the simple average: how a typical financial firm uses AI. **AI-CW** (cap-weighted) weights each firm by its **public float**, the market value held by outside investors that every 10-K reports on its cover page (as of the end of Q2). We take it from the same 10-K we score, so size and score come from the same year, through SEC's free XBRL API. A plausibility check flags any float under $1B or a year-over-year jump beyond ×0.4–×2.5; a hand-correction file fixes the rare filing error and is reapplied on every rerun (one so far: Ares Management's FY2025 cover page lists $0.33B, a typo; we use ×100 = $32.7B, marked as an estimate).
-6. **Dashboard:** Streamlit, with firm drill-down, the method, and CSV downloads.
+6. **Dashboard:** Streamlit, with firm drill-down, an Agent Demo tab, the method, and CSV downloads.
+
+### Technical requirements
+| # | Requirement | Where we meet it |
+|---|---|---|
+| 1 | Agentic workflow | Two modes share the same tools. **Batch:** find → label → check → person → score, for all 2,353 passages. **Chat:** the model plans which tools to call and answers with cited quotes ([`chat.py`](src/agent/chat.py), [design](docs/part6-agent/agent_design.md)). Replayed in the dashboard's **Agent Demo** tab |
+| 2 | Pretrained model | DeepSeek (`deepseek-flash`, temperature 0), used as is, with no training of our own ([`llm.py`](src/agent/llm.py)) |
+| 3 | At least five custom tools with docstrings for the LLM | Seven, in [`tools.py`](src/agent/tools.py): `fetch_sec_filings`, `find_ai_passages`, `classify_passage`, `verify_label`, `score_companies`, `lookup_baseline`, `get_labels` |
+| 4 | Skill folder | [`skills/ai-adoption-index/`](skills/ai-adoption-index/SKILL.md): the yearly refresh, with templates |
+| 5 | Evaluation methods | Six checks with bars set in advance ([section 4](#4-evaluation), [full text](docs/tp3/evaluation_section.md)) |
+| 6 | Data protection or simulation | No client data and no simulated data in the results: only public SEC filings ([responsible AI, section 5](docs/tp3/responsible_ai.md)) |
+| 7 | Safety guardrails | `verify_label`, plain rules with no AI: the quote must be in the filing word for word, "specific" claims must name something specific, and low confidence goes to a person ([`verify.py`](src/agent/verify.py)) |
+| 8 | With vs. without guardrails | 18 unsafe trick cases: **2** got through without guardrails, **0** with them ([results](docs/part3-metrics/check6_results.md)). Try the "Tamper" switch in the Agent Demo tab |
 
 ## 3. Results
 ![Sector AI Use Score FY2024 vs FY2025, and FY2025 average by firm type](docs/img/sector_index_fy2024_fy2025.png)
@@ -80,12 +94,12 @@ Full text: [evaluation_section.md](docs/tp3/evaluation_section.md) . Short versi
 - Yearly refresh with the [skill folder](skills/ai-adoption-index/SKILL.md) (about an hour, under $1).
 
 ## 8. How we worked
-Full text: [how_we_worked.md](docs/tp3/how_we_worked.md). Every task was an issue with one owner and a date on a public board; over 150 merged pull requests from all five of us; every meeting and decision filed in the repo.
+Full text: [how_we_worked.md](docs/tp3/how_we_worked.md). Tasks were issues on a [public project board](https://github.com/users/MehulPardeshi/projects/1); over 150 merged pull requests from all five of us; every meeting and decision filed in the repo.
 
 ## 9. Handoff
 - **Live dashboard:** [ai-adoption-index.streamlit.app](https://ai-adoption-index.streamlit.app): sector index, every firm's score by business area, the scoring method, and CSV downloads. How to read it: [user guide](docs/user_guide.md).
 - **Yearly refresh:** the [skill file](skills/ai-adoption-index/SKILL.md) walks a research assistant, or an AI coding assistant, through download → agent → human review → score → dashboard. About an hour and under $1 of model use per new year, plus a person reviewing the passages the agent wasn't sure about.
-- **Agent demo:** `python3 -m src.agent.demo --saved` replays one passage → label → score → index offline, with no API key.
+- **Agent demo:** the dashboard's Agent Demo tab, the [video](docs/part6-agent/agent_demo.mp4), or `python3 -m src.agent.demo --saved` replays one passage → label → score → index offline, with no API key.
 - **Code and data:** this repository; setup and commands are under [For developers](#for-developers).
 
 ## 10. References
@@ -148,7 +162,7 @@ cp .env.example .env                          # only needed for the agent: add D
 
 The full refresh routine (download → agent → human review → score → dashboard → check) is in the skill file [`skills/ai-adoption-index/SKILL.md`](skills/ai-adoption-index/SKILL.md). Agent details are in [`docs/part6-agent/agent_design.md`](docs/part6-agent/agent_design.md).
 
-The dashboard reads reviewed company scores from `data/processed/sec/sp500_financials/agent_scores_reviewed.csv` and `sector_index_firms.csv`, with the sector series from `data/processed/sec/sp500_financials/sector_index.csv`. The Six-Firm Pilot tab retains the earlier pilot data. The dashboard hides partial FY2026, keeps unavailable details distinct from zero, and does not provide passage-level evidence drill-down.
+The dashboard reads reviewed company scores from `data/processed/sec/sp500_financials/agent_scores_reviewed.csv` and `sector_index_firms.csv`, with the sector series from `data/processed/sec/sp500_financials/sector_index.csv`. The Agent Demo tab replays recorded model choices and runs the no-model tools and the guardrail live, with no API key. The Six-Firm Pilot tab retains the earlier pilot data. The dashboard hides partial FY2026, keeps unavailable details distinct from zero, and does not provide passage-level evidence drill-down beyond the Agent Demo tab's three examples.
 
 ### Where things live
 | Folder | What's in it |
