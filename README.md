@@ -80,7 +80,7 @@ Full text: [evaluation_section.md](docs/tp3/evaluation_section.md) . Short versi
 - Yearly refresh with the [skill folder](skills/ai-adoption-index/SKILL.md) (about an hour, under $1).
 
 ## 8. How we worked
-Full text: [how_we_worked.md](docs/tp3/how_we_worked.md). Every task was an issue with one owner and a date on a public board; over 150 reviewed pull requests from all five of us; every meeting and decision filed in the repo.
+Full text: [how_we_worked.md](docs/tp3/how_we_worked.md). Every task was an issue with one owner and a date on a public board; over 150 merged pull requests from all five of us; every meeting and decision filed in the repo.
 
 ## 9. Handoff
 - **Live dashboard:** [ai-adoption-index.streamlit.app](https://ai-adoption-index.streamlit.app): sector index, every firm's score by business area, the scoring method, and CSV downloads. How to read it: [user guide](docs/user_guide.md).
@@ -106,9 +106,9 @@ Full text: [how_we_worked.md](docs/tp3/how_we_worked.md). Every task was an issu
 - **Yen-Chu Chen** ([@teddy0-0y](https://github.com/teddy0-0y)): Master of Information Systems Management student at CMU Heinz College, with a background in cybersecurity and AI governance (EY, Calamos Investments). On this project she built the SEC filing dataset and the equal- and cap-weighted sector index.
 - **Logan(Jialong) Mai** ([@MaiJialong](https://github.com/MaiJialong)): Master of Artificial Intelligence Systems Management at CMU Heinz College, with a background in computer science and AI product management. On this project, he contributed to AI ethics through data sourcing, retention, and attribution policies, and supported safety evaluation through human labeling, adjudication, and reproducibility checks.
 - **Shu Pu** ([@seanpushu](https://github.com/seanpushu)): M.S. in Artificial Intelligence Systems Management (AIM) student at CMU Heinz College, with a background in LLM engineering from internships at China Telecom AI Technology. On this project he built the AI agent (DeepSeek, 7 custom tools and the quote-checking guardrail), ran it on all 76 S&P 500 Financials firms' 10-Ks and 10-Qs, and wrote the yearly refresh routine.
-- **Snehal Paliwal** ([@snehalpaliwal](https://github.com/snehalpaliwal)): dashboard product manager and client communication. *(Snehal: bio to come.)*
+- **Snehal Paliwal** ([@snehalpaliwal](https://github.com/snehalpaliwal)): Master of Information Systems Management concentrating in AI Management at CMU Heinz College, with a background in AI product prototyping. Led client communication and scheduling, developed the dashboard interface and features connecting to the data, and supported evaluation through labeling.
 
-**Use of generative AI.** DeepSeek's model labels the filing passages inside our agent (that is the product). The team also used AI coding assistants (Claude Code, Cursor, Codex) to write and review code, draft documents, and file meeting notes and board updates. People reviewed every change through a pull request, made every decision, and produced every human label; no rater labels were written by AI.
+**Use of generative AI.** DeepSeek's model labels the filing passages inside our agent (that is the product). The team also used AI assistants, mainly Claude Code, plus OpenAI Codex and GitHub Copilot, to write and check code, draft documents (including parts of this README), file meeting notes, update the board, and check and merge many of the pull requests. Team rule: human rater labels come from people, never from AI. The team is responsible for everything here.
 
 CMU Heinz College, 95-891 Introduction to AI, Fall 2026 (Team 5). Faculty advisor: Dr. Tingting (Rachel) Chung. Client: Julie Agnew, William & Mary.
 

@@ -2,7 +2,7 @@
 
 > **Owner:** Mehul (PM). **Status:** v1.0, Nov 30 (final numbers). For the poster/deck (#141), the 1-minute "how we used the board" point, and a short "How we worked" part of the README (#166). Refresh the numbers on Dec 1.
 
-**One-line version for the talk:** every task was a GitHub issue with one owner and a date, every change went through a reviewed pull request, and every meeting ended up in the repo, so anyone could see who was doing what at any moment.
+**One-line version for the talk:** every task was a GitHub issue with one owner and a date, every change went through a pull request with automatic checks, and every meeting ended up in the repo, so anyone could see who was doing what at any moment.
 
 ## The board
 - **Public kanban board** ([link](https://github.com/users/MehulPardeshi/projects/1)): To Do → In Progress → Done, used from TP1 to Dec 3.
@@ -21,7 +21,7 @@
 ## Meetings and decisions
 - **10 meetings in the repo** (3 with Julie, 6 team calls, 1 with our faculty advisor), each filed from a capture form or transcript into `meetings/`.
 - **Decisions log** (`memory/09-decisions-log.md`) and **action items** (`memory/11-action-items.md`) are updated after each meeting, so the board, the pinned issue and the docs say the same thing.
-- **AI-assisted project management:** we used Claude Code to file minutes, keep the board in sync and check pull requests; people made every decision and produced every human label (no AI-written rater labels).
+- **AI-assisted project management:** we used Claude Code to file minutes, keep the board in sync, draft documents, and check and merge many pull requests; few pull requests (14 of 162) have a formal GitHub review. Team rule: human rater labels come from people, never from AI.
 
 ## What we'd keep / change
 - **Keep:** one owner per task; minutes in the repo; checks that block a bad merge.
