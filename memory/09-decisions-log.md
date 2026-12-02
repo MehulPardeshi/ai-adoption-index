@@ -514,3 +514,8 @@ Source: team group chat, as recorded by Shu in PR #176 (Yen-Chu proposed, Shu co
 - **Julie's handover Zoom (Thu Dec 3, 10 am, if she confirms):** Snehal opens and walks through the poster and dashboard (Yen-Chu on data and the index), Shu demos the agent, Mehul covers trust/Responsible AI and the handover (Shu on the refresh). Split in `docs/tp3/poster_pitch_qa.md`.
 - **Why:** Shu's Nov 29 list (#190) included the team's working files; Dr. Chung asked for a repo with only the final product. Mehul decides per the Nov 24 decision.
 - **Decided by:** Mehul. **Supersedes:** Shu's proposed list on #190 (Nov 29).
+
+### 2026-12-02 (Mehul, PM) — Public repo file list, small corrections
+- **Change to the Nov 30 list:** the codebook that goes in is `sec_test_run_taxonomy_v0_DRAFT.md` (frozen Oct 27); `taxonomy.md` is an unfilled template and stays out, as do the templates `metrics.md` and `inter_rater_reliability.md`. Also in: the check 3–6 result pages, the red-team page, the round 3 result page, `labels_v0_plus_consensus.csv`, the README chart and Shu's demo video. The pitch sheet goes in without the client-call prep, and teammates' emails are replaced with a placeholder.
+- **Why:** found by Claude Code while checking the build before publishing; Mehul approved publishing the repo.
+- **Decided by:** file-level fixes proposed and made by Claude Code under Mehul's go-ahead to publish. Mehul can change them.

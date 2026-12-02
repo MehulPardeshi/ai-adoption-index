@@ -1,4 +1,4 @@
-# Responsible AI (TP3 README section, DRAFT)
+# Responsible AI
 
 > **Owner:** Mehul (Responsible AI + Evaluation lead); Logan adds the data and legal-sourcing part from the [ethics memo](../part1-sourcing/ethics_memo.md). **Status:** v1.0, Nov 30 (Logan's retention and attribution part added, #139; round 3 result, #169). Covers course requirements 5 (evaluation), 6 (protecting data) and 7 (guardrails, with vs. without).
 

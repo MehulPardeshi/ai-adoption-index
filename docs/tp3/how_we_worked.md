@@ -1,4 +1,4 @@
-# How we worked: board, repo and meetings (TP3 talking point, DRAFT)
+# How we worked: board, repo and meetings (TP3 talking point)
 
 > **Owner:** Mehul (PM). **Status:** v1.0, Nov 30 (final numbers). For the poster/deck (#141), the 1-minute "how we used the board" point, and a short "How we worked" part of the README (#166). Refresh the numbers on Dec 1.
 

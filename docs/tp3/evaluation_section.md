@@ -1,6 +1,6 @@
-# Evaluation (TP3 README section, DRAFT)
+# Evaluation
 
-> **Owner:** Mehul (Evaluation lead). **Status:** draft v0.4, Nov 24 (round 3 result added), ready to paste into the final README (#166). Covers course requirement 5.
+> **Owner:** Mehul (Evaluation lead). **Status:** v1.0, Dec 2 (round 3 result included). Covers course requirement 5.
 
 We judge the system on one question: **can a reader trust a score?** That breaks into six checks, each with a bar set before we ran it ([evaluation plan](../part3-metrics/evaluation_plan.md)). The bar that matters most is **overclaims ≤ 5%**: we would rather miss a real use than claim one the filing doesn't support.
 
