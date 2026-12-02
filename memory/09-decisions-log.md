@@ -519,3 +519,9 @@ Source: team group chat, as recorded by Shu in PR #176 (Yen-Chu proposed, Shu co
 - **Change to the Nov 30 list:** the codebook that goes in is `sec_test_run_taxonomy_v0_DRAFT.md` (frozen Oct 27); `taxonomy.md` is an unfilled template and stays out, as do the templates `metrics.md` and `inter_rater_reliability.md`. Also in: the check 3–6 result pages, the red-team page, the round 3 result page, `labels_v0_plus_consensus.csv`, the README chart and Shu's demo video. The pitch sheet goes in without the client-call prep, and teammates' emails are replaced with a placeholder.
 - **Why:** found by Claude Code while checking the build before publishing; Mehul approved publishing the repo.
 - **Decided by:** file-level fixes proposed and made by Claude Code under Mehul's go-ahead to publish. Mehul can change them.
+
+### 2026-12-02 (Mehul, PM) — Agent Demo tab on the dashboard; README requirement table; Canvas submission
+- **Canvas (TP3):** one submission per team, due Thu Dec 3, 5 pm: repo, demo code, hosted app and project board links. Yen-Chu submits. The hosted app must show agentic behavior; ours only showed scores.
+- **Agent Demo tab:** replays Shu's Oct 23 chat run (the model's tool choices are recorded, the tools run live) and three passages from the 76-firm run (saved label, live guardrail, "Tamper" switch). No API key on the site. It is a replay, not a live model call, and says so. Snehal is asking Hengkai whether that meets the hosted-app requirement.
+- **README:** quick links and a table of where each technical requirement is met.
+- **Decided by:** Mehul, who asked for it to be finished without a teammate review because the others are loaded. Built by Claude Code; merged after the automatic checks.

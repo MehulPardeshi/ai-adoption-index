@@ -46,7 +46,7 @@ Panel owner = who takes the follow-up if it goes deep. Everyone should be able t
 | **Which firm types lead?** | FY2025 averages: exchanges and data 16.1, payments 14.2, asset managers and brokers 10.5, banks 6.9, insurers 3.5. 7 of 24 insurers score 0. | Yen-Chu |
 | **What does it cost to rerun? Can the client do it?** | About an hour and under $1 a year (about 30–65 cents of AI model use per year of filings; $1–2 to relabel all three years from scratch), plus a person reviewing the labels the agent was unsure about. The steps are in our skill file (SKILL.md), with a user guide for the dashboard. | Shu |
 | **Can I use the dashboard myself?** | Yes: it's live at ai-adoption-index.streamlit.app (QR code on the poster). Pick a firm and year, see its score by business area, and download the data as CSV. A user guide explains every number. | Snehal |
-| **Can you show me around the dashboard?** | Sector Index tab (8.9 / 10.2 and the trend) → Company Scores (any of the 76 firms) → Scoring Method (how points work) → About the Data (limits). | Snehal |
+| **Can you show me around the dashboard?** | Sector Index tab (8.9 / 10.2 and the trend) → Company Scores (any of the 76 firms) → Agent Demo (click through the steps, then tick Tamper) → Scoring Method (how points work) → About the Data (limits). | Snehal |
 | **What's private or risky here?** | Only public SEC text goes to the model, and no transcript text is in the repo. Every score traces back to a quoted sentence. We designed it to avoid overclaiming about named companies. | Mehul |
 | **What would you do next?** | Show client-product AI as its own number, add retirement recordkeepers outside the S&P 500 (Julie's chapter focus), add FY2026 when complete, and grow the human answer key. | Anyone |
 
