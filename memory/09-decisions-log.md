@@ -525,3 +525,7 @@ Source: team group chat, as recorded by Shu in PR #176 (Yen-Chu proposed, Shu co
 - **Agent Demo tab:** replays Shu's Oct 23 chat run (the model's tool choices are recorded, the tools run live) and three passages from the 76-firm run (saved label, live guardrail, "Tamper" switch). No API key on the site. It is a replay, not a live model call, and says so. Snehal is asking Hengkai whether that meets the hosted-app requirement.
 - **README:** quick links and a table of where each technical requirement is met.
 - **Decided by:** Mehul, who asked for it to be finished without a teammate review because the others are loaded. Built by Claude Code; merged after the automatic checks.
+
+### 2026-12-02 (evening) — Poster schedule; "1 in 8" corrected
+- **Schedule (Dr. Chung, Piazza @146 + the course sheet's "poster schedule" tab):** Section C, **Team 5 presents to Dr. Chung Thu Dec 3, 5:21 pm, for 8 minutes, whole team together.** Poster on the easel by the start of class (5:00), with a BIG team number on it. Outside the slot, at least one person stays at the poster. Canvas: put everything on GitHub and submit the link. Peer evaluation due Dec 7.
+- **Correction:** "1 in 8 AI passages = real use" came from the first test run, not the 76-firm run. In `agent_labels_reviewed.csv`, 616 of 2,353 passages (26%) are D1 or D2 and 181 (7.7%) are D2. The pitch sheet now says about 1 in 4, and 1 in 13 specific. The README already ties 1 in 8 to the test run. Found by Claude Code. The printed poster still needs a check.
