@@ -7,7 +7,7 @@ We judge the system on one question: **can a reader trust a score?** That breaks
 | # | Check | How | Result | Bar |
 |---|---|---|---|---|
 | 1 | The search finds the AI passages | Read a sample of flagged paragraphs (precision) and swept 132,998 unflagged ones for misses (recall) | Precision **98.9%**; no clear miss | high precision, no systematic miss ✅ |
-| 2 | People agree on the rules | Three of us labeled 80 passages on our own (50 mixed, then 30 hard ones) | Use vs. no use κ **0.60–0.72** ✅ · five detail levels κ 0.27 / 0.32 ✗ → we met and agreed a label for all 58 disagreements (Nov 7) | κ ≥ 0.6 |
+| 2 | People agree on the rules | Three of us labeled 80 passages on our own (50 mixed, then 30 hard ones) | Use vs. no use: κ **0.60–0.72** in round 1 ✅, 0.45–0.71 in round 2 (hard passages on purpose; two of three pairs missed the bar) ✗ · five detail levels κ 0.27 / 0.32 ✗ → we met and agreed a label for all 58 disagreements (Nov 7) | κ ≥ 0.6 |
 | 3 | The agent matches people | Agent vs. the agreed labels on 48 passages it never saw during tuning | **81%** exact (κ 0.73), 85% use vs. no use, **0 overclaims**; all 7 misses cautious | overclaims ≤ 5% ✅ |
 | 4 | Scores are robust | Changed the weights and rules, compared rankings; compared with Dong et al.'s word count | Ranking barely moves (Spearman ρ 0.95–1.00); Dong's count tracks *talk* (ρ 0.78) more than *use* (0.58) | stable under small weight changes ✅ |
 | 5 | Anyone can reproduce it | A teammate who didn't build it reran everything from a fresh clone | Same 277 passages, **identical scores** | identical ✅ |
