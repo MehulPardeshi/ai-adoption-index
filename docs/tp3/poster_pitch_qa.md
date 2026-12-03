@@ -22,11 +22,11 @@ Everyone gives the short answers; the owner takes the follow-up if a visitor dig
 >
 > We read every 10-K and 10-Q that the 76 S&P 500 Financials firms filed for 2024 and 2025: 606 filings, 2,353 passages about AI. An AI agent labels each passage. Does it describe real use, a plan, or just risk talk? Which part of the business? It has to quote the sentence it relied on. When it's unsure, a person decides.
 >
-> The headline: only about **1 in 8** AI passages describes something the company actually does. The sector score rose from **6.4 to 8.9** out of 100 in a year: rising, from a low base.
+> The headline: only about **1 in 4** AI passages describes the company's own AI use, and only about **1 in 13** says anything specific. The sector score rose from **6.4 to 8.9** out of 100 in a year: rising, from a low base.
 >
 > The biggest firms aren't the leaders. Robinhood, Citi, Visa and FactSet are; Berkshire and JPMorgan say very little specific. *(point at the dashboard)* Everything is live here, and Julie can rerun it every year in about an hour for under a dollar.
 
-**Short version (15 seconds):** "We measure how much big financial firms actually *use* AI, not just talk about it, from their SEC filings. An AI agent reads them, and people check its work. Only 1 in 8 AI mentions is real use."
+**Short version (15 seconds):** "We measure how much big financial firms actually *use* AI, not just talk about it, from their SEC filings. An AI agent reads them, and people check its work. Only about 1 in 4 AI passages describes real use, and 1 in 13 is specific."
 
 ## Q&A: likely questions, short answers
 
@@ -51,7 +51,7 @@ Panel owner = who takes the follow-up if it goes deep. Everyone should be able t
 | **What would you do next?** | Show client-product AI as its own number, add retirement recordkeepers outside the S&P 500 (Julie's chapter focus), add FY2026 when complete, and grow the human answer key. | Anyone |
 
 ## Numbers to remember (only these)
-76 firms · 606 filings · 2,353 AI passages · FY2025 **8.9** equal-weighted / **10.2** cap-weighted (FY2024 6.4 / 6.6) · ~1 in 8 AI passages = real use · 81% match, 0 overclaims on unseen passages · 2 overclaims in 40 (5%) on new firm types · 200 of 200 held labels decided by people · 65 of 76 firms disclose some use or plans.
+76 firms · 606 filings · 2,353 AI passages · FY2025 **8.9** equal-weighted / **10.2** cap-weighted (FY2024 6.4 / 6.6) · ~1 in 4 AI passages = the firm's own use (616 of 2,353), ~1 in 13 = specific use (181); 1 in 8 was the first test run only · 81% match, 0 overclaims on unseen passages · 2 overclaims in 40 (5%) on new firm types · 200 of 200 held labels decided by people · 65 of 76 firms disclose some use or plans.
 
 ## Julie's handover Zoom (Thu Dec 3, 10 am, if she confirms; recorded)
 Snehal is following up with Julie (she hasn't answered the invite yet). Proposed split, about 30 minutes:
